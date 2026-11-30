@@ -93,3 +93,20 @@
 .section-heading--light .section-heading__subtitle {
   color: var(--color-text-light-muted);
 }
+
+@media (max-width: 580px) {
+  .section-heading {
+    margin-bottom: 1.75rem;
+  }
+
+  .section-heading__title,
+  .font-variant--galgo,
+  .font-variant--bosch {
+    font-size: clamp(1.85rem, 7.5vw, 2.5rem);
+  }
+
+  .section-heading__subtitle {
+    font-size: 0.94rem;
+    line-height: 1.62;
+  }
+}

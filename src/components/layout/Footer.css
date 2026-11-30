@@ -123,8 +123,14 @@
 }
 
 @media (max-width: 580px) {
+  .site-footer {
+    padding-top: 2.75rem;
+  }
+
   .site-footer__grid {
     grid-template-columns: 1fr;
+    gap: 1.75rem;
+    padding-bottom: 2rem;
     text-align: center;
   }
 
@@ -135,8 +141,28 @@
     align-items: center;
   }
 
+  .site-footer .brand-mark {
+    justify-content: center;
+  }
+
   .site-footer__desc {
     margin-inline: auto;
+    font-size: 0.88rem;
+  }
+
+  .site-footer__heading {
+    margin-bottom: 0.65rem;
+    font-size: 1.2rem;
+  }
+
+  .site-footer__list,
+  .site-footer__contact {
+    gap: 0.45rem;
+    font-size: 0.88rem;
+  }
+
+  .site-footer__list a:hover {
+    padding-left: 0;
   }
 
   .site-footer__socials {
@@ -145,6 +171,11 @@
 
   .site-footer__contact li {
     justify-content: center;
+  }
+
+  .site-footer__bottom {
+    padding-block: 1rem;
+    font-size: 0.76rem;
   }
 
   .site-footer__bottom-inner {

@@ -116,3 +116,21 @@
   color: var(--color-charcoal);
   line-height: 1.72;
 }
+
+@media (max-width: 580px) {
+  .page-hero {
+    padding-top: 6.25rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .page-hero__title,
+  .page-hero--jewellery .page-hero__title {
+    font-size: clamp(2.35rem, 10vw, 3.2rem);
+  }
+
+  .page-hero__subtitle,
+  .page-hero--jewellery .page-hero__subtitle {
+    font-size: 0.96rem;
+    line-height: 1.6;
+  }
+}
