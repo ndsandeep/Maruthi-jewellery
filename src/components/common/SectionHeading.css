@@ -1,0 +1,95 @@
+.section-heading {
+  margin-bottom: clamp(2.25rem, 4vw, 3.25rem);
+}
+
+.section-heading--center {
+  text-align: center;
+  margin-inline: auto;
+  max-width: 720px;
+}
+
+.section-heading--left {
+  text-align: left;
+  max-width: 640px;
+}
+
+.section-heading--left .gold-divider {
+  justify-content: flex-start;
+}
+
+.section-heading__title {
+  font-size: clamp(2.15rem, 4.2vw, 3.35rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: inherit;
+  margin-top: 0.45rem;
+}
+
+/* Distinct Editorial Font Variants per Section */
+.font-variant--agrave {
+  font-family: var(--font-agrave);
+  letter-spacing: 0.01em;
+}
+
+.font-variant--aalto {
+  font-family: var(--font-aalto);
+  letter-spacing: -0.01em;
+}
+
+.font-variant--galgo {
+  font-family: var(--font-galgo);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: clamp(2.4rem, 4.6vw, 3.6rem);
+}
+
+.font-variant--nohemi {
+  font-family: var(--font-nohemi);
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+
+.font-variant--humane {
+  font-family: var(--font-humane);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.font-variant--junicode {
+  font-family: var(--font-junicode);
+  letter-spacing: 0.04em;
+}
+
+.font-variant--harmond {
+  font-family: var(--font-harmond);
+  font-style: italic;
+}
+
+.font-variant--milky {
+  font-family: var(--font-milky);
+  letter-spacing: -0.01em;
+}
+
+.font-variant--bosch {
+  font-family: var(--font-bosch);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: clamp(2.5rem, 4.8vw, 3.8rem);
+}
+
+.section-heading--light .section-heading__title {
+  color: var(--color-text-light);
+}
+
+.section-heading__subtitle {
+  margin-top: 1rem;
+  font-family: var(--font-editorial-sans);
+  font-size: clamp(1rem, 1.3vw, 1.12rem);
+  font-weight: 300;
+  color: var(--color-ink-muted);
+  line-height: 1.72;
+}
+
+.section-heading--light .section-heading__subtitle {
+  color: var(--color-text-light-muted);
+}

@@ -1,0 +1,155 @@
+@import './variables.css';
+@import './animations.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--color-charcoal);
+  background-color: var(--color-cream-50);
+  overflow-x: hidden;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+.container {
+  width: min(var(--container-max), calc(100% - var(--container-pad) * 2));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--section-py);
+  position: relative;
+}
+
+.section--white {
+  background-color: var(--color-white);
+  color: var(--color-charcoal);
+}
+
+.section--ivory {
+  background-color: var(--color-cream-50);
+  color: var(--color-charcoal);
+}
+
+.section--cream {
+  background-color: var(--color-cream-100);
+  color: var(--color-charcoal);
+}
+
+.section--champagne {
+  background-color: var(--color-cream-200);
+  color: var(--color-charcoal);
+}
+
+.section--sage {
+  background-color: var(--color-emerald-soft);
+  color: var(--color-charcoal);
+}
+
+.section--emerald {
+  background-color: var(--color-emerald-900);
+  color: var(--color-text-light);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-condensed);
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-gold-600);
+}
+
+.section--emerald .eyebrow {
+  color: var(--color-gold-300);
+}
+
+/* Thin Ornamental Gold Diamond Divider */
+.gold-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.gold-divider__line {
+  width: 48px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-gold-400), transparent);
+}
+
+.gold-divider__diamond {
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-gold-400);
+  transform: rotate(45deg);
+}
+
+/* Accessibility Focus */
+:focus-visible {
+  outline: 1.5px solid var(--color-gold-500);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

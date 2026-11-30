@@ -1,0 +1,425 @@
+.category-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+  margin-bottom: clamp(2.25rem, 4vw, 3rem);
+  padding: 1.15rem;
+  background-color: var(--color-white);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-gold-subtle);
+  box-shadow: var(--shadow-soft);
+}
+
+.category-pill {
+  padding: 0.5rem 1.05rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-light-subtle);
+  background-color: var(--color-cream-50);
+  color: var(--color-charcoal);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-base),
+    color var(--transition-base),
+    border-color var(--transition-base),
+    transform var(--transition-base);
+}
+
+.category-pill:hover {
+  border-color: var(--color-gold-400);
+  background-color: var(--color-cream-100);
+  transform: translateY(-1px);
+}
+
+.category-pill--active {
+  background-color: var(--color-emerald-800);
+  color: var(--color-white);
+  border-color: var(--color-emerald-800);
+}
+
+.jewellery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+}
+
+/* Maruthi Special's Editorial Banner + Overlapping Photo Panels */
+.specials-editorial {
+  background-color: var(--color-white);
+  padding-bottom: clamp(3.5rem, 6vw, 5rem);
+}
+
+.specials-banner {
+  position: relative;
+  padding-top: clamp(3.25rem, 6vw, 4.75rem);
+  padding-bottom: clamp(7rem, 11vw, 9.5rem);
+  background: linear-gradient(125deg, #26547c 0%, #8b4e76 55%, #bd4b73 100%);
+  color: var(--color-white);
+  overflow: hidden;
+}
+
+.specials-banner__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.specials-banner__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  opacity: 0.42;
+}
+
+.specials-banner__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(38, 84, 124, 0.88) 0%,
+    rgba(139, 78, 118, 0.72) 55%,
+    rgba(189, 75, 115, 0.45) 100%
+  );
+}
+
+.specials-banner__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.specials-banner__head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.specials-banner__title {
+  font-family: var(--font-harmond);
+  font-size: clamp(2.1rem, 4vw, 3.1rem);
+  font-weight: 500;
+  color: var(--color-white);
+}
+
+.specials-banner__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.38rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 209, 102, 0.22);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 209, 102, 0.55);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #ffd166;
+}
+
+.specials-banner__sub {
+  margin-top: 0.85rem;
+  font-family: var(--font-editorial-sans);
+  font-weight: 300;
+  font-size: clamp(0.98rem, 1.3vw, 1.1rem);
+  color: rgba(255, 255, 255, 0.92);
+  line-height: 1.65;
+  max-width: 560px;
+}
+
+.specials-panels {
+  position: relative;
+  z-index: 2;
+  margin-top: clamp(-5.25rem, -7vw, -6.75rem);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.35rem;
+}
+
+.specials-panel {
+  position: relative;
+  padding: 0;
+  border: 6px solid var(--color-white);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background-color: var(--color-cream-200);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  text-align: left;
+}
+
+.specials-panel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease-luxury);
+}
+
+.specials-panel:hover img {
+  transform: scale(1.05);
+}
+
+.specials-panel__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 45%, rgba(20, 16, 12, 0.68) 100%);
+  pointer-events: none;
+}
+
+.specials-panel__label {
+  position: absolute;
+  left: 1.35rem;
+  bottom: 1.15rem;
+  font-family: var(--font-aalto);
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-weight: 500;
+  color: var(--color-white);
+}
+
+/* Find Your Perfect Match (4x2 Square Tiles) */
+.match-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.35rem;
+}
+
+.match-tile {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.match-tile__media,
+.match-tile__count-box {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-light-subtle);
+  background-color: var(--color-cream-100);
+  box-shadow: var(--shadow-soft);
+  transition: transform var(--transition-base), border-color var(--transition-base);
+}
+
+.match-tile__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s var(--ease-luxury);
+}
+
+.match-tile:hover .match-tile__media,
+.match-tile:hover .match-tile__count-box {
+  border-color: var(--color-gold-400);
+  transform: translateY(-3px);
+}
+
+.match-tile:hover .match-tile__media img {
+  transform: scale(1.06);
+}
+
+.match-tile__count-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background-color: var(--color-white);
+}
+
+.match-tile__count {
+  font-family: var(--font-aalto);
+  font-size: clamp(2.1rem, 3.2vw, 2.75rem);
+  color: #8c2c2c;
+  line-height: 1.1;
+}
+
+.match-tile__count-sub {
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--color-ink-muted);
+}
+
+.match-tile__label {
+  margin-top: 0.75rem;
+  font-family: var(--font-condensed);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--color-charcoal);
+}
+
+/* Trending Now (3-Column Clean Editorial) */
+.trending-editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.trending-editorial-item {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.trending-editorial-item__media {
+  width: 100%;
+  aspect-ratio: 4 / 3.3;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-gold-subtle);
+  box-shadow: var(--shadow-soft);
+}
+
+.trending-editorial-item__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s var(--ease-luxury);
+}
+
+.trending-editorial-item:hover .trending-editorial-item__media img {
+  transform: scale(1.05);
+}
+
+.trending-editorial-item__title {
+  margin-top: 0.85rem;
+  font-family: var(--font-editorial-sans);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-charcoal);
+}
+
+/* Maruthi's World */
+.jworld-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.4rem;
+}
+
+.jworld-tile {
+  display: block;
+  text-align: center;
+}
+
+.jworld-tile__media {
+  aspect-ratio: 4 / 4.3;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-gold-subtle);
+  box-shadow: var(--shadow-soft);
+}
+
+.jworld-tile__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.65s var(--ease-luxury);
+}
+
+.jworld-tile:hover .jworld-tile__media img {
+  transform: scale(1.05);
+}
+
+.jworld-tile__pill {
+  position: relative;
+  width: 78%;
+  margin: -1.2rem auto 0;
+  padding: 0.55rem 0.9rem;
+  background-color: var(--color-white);
+  border: 1px solid var(--border-gold-subtle);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-soft);
+  font-family: var(--font-aalto);
+  font-size: 1.15rem;
+  color: var(--color-charcoal);
+}
+
+/* Editorial Feature Band */
+.moments-band {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.moments-band__media {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-gold-subtle);
+  box-shadow: var(--shadow-card);
+  aspect-ratio: 4 / 3;
+  background-color: var(--color-cream-200);
+}
+
+.moments-band__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.moments-band__content .section-heading {
+  margin-bottom: 1.75rem;
+}
+
+/* Tablet & Mobile Responsive */
+@media (max-width: 1024px) {
+  .jewellery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .match-grid,
+  .jworld-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .moments-band {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .specials-panels,
+  .trending-editorial-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .specials-panels {
+    margin-top: -3.5rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .jewellery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .match-grid,
+  .jworld-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.9rem;
+  }
+
+  .category-filter-bar {
+    padding: 0.85rem;
+    gap: 0.45rem;
+  }
+
+  .category-pill {
+    padding: 0.42rem 0.85rem;
+    font-size: 0.76rem;
+  }
+}

@@ -1,0 +1,81 @@
+.storefront {
+  min-height: 100vh;
+  background: var(--color-ivory);
+}
+
+.page-shell {
+  min-height: calc(100vh - 101px);
+  display: grid;
+  place-items: center;
+  padding: 52px 24px;
+}
+
+.page-intro {
+  max-width: 620px;
+  text-align: center;
+  animation: arrive 500ms ease both;
+}
+
+.page-intro__eyebrow {
+  display: block;
+  margin-bottom: 16px;
+  color: var(--color-gold-deep);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.page-intro h1 {
+  margin: 0;
+  color: var(--color-emerald);
+  font-family: var(--serif);
+  font-size: clamp(34px, 5vw, 55px);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+
+.page-intro p {
+  max-width: 450px;
+  margin: 16px auto 0;
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .page-shell {
+    min-height: calc(100vh - 111px);
+  }
+}
+
+@media (max-width: 520px) {
+  .page-shell {
+    min-height: calc(100vh - 98px);
+    padding-inline: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

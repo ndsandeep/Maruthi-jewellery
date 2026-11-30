@@ -1,0 +1,118 @@
+.page-hero {
+  position: relative;
+  padding-top: clamp(7.5rem, 12vw, 9.5rem);
+  padding-bottom: clamp(3.75rem, 6.5vw, 5.25rem);
+  background-color: var(--color-cream-200);
+  color: var(--color-charcoal);
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-gold-subtle);
+}
+
+.page-hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.page-hero__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.85;
+}
+
+.page-hero__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(253, 251, 247, 0.82) 0%,
+    rgba(250, 246, 238, 0.66) 50%,
+    rgba(244, 237, 224, 0.45) 100%
+  );
+}
+
+/* Distinct Our Story Hero Colours (Warm Champagne-Espresso, Reduced Green) */
+.page-hero--story {
+  background-color: #2b2118;
+  color: var(--color-text-light);
+}
+
+.page-hero--story .page-hero__img {
+  object-position: center 40%;
+  opacity: 0.9;
+}
+
+.page-hero--story .page-hero__scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(37, 25, 16, 0.44) 0%,
+    rgba(43, 33, 24, 0.56) 60%,
+    rgba(28, 20, 14, 0.68) 100%
+  );
+}
+
+.page-hero--story .page-hero__title {
+  font-family: var(--font-aalto);
+  color: var(--color-gold-200);
+}
+
+.page-hero--story .page-hero__subtitle {
+  color: var(--color-text-light);
+}
+
+/* Jewellery Hero (Lower image opacity + larger typography) */
+.page-hero--jewellery .page-hero__img {
+  object-position: right center;
+  opacity: 0.28;
+}
+
+.page-hero--jewellery .page-hero__title {
+  font-family: var(--font-nohemi);
+  font-size: clamp(3.6rem, 7.4vw, 5.8rem);
+}
+
+.page-hero--jewellery .page-hero__subtitle {
+  font-size: clamp(1.14rem, 1.7vw, 1.36rem);
+  max-width: 700px;
+}
+
+/* Contact Hero */
+.page-hero--contact .page-hero__img {
+  object-position: center 45%;
+  opacity: 0.78;
+}
+
+.page-hero--contact .page-hero__title {
+  font-family: var(--font-milky);
+}
+
+.page-hero__inner {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.page-hero__title {
+  font-family: var(--font-aalto);
+  font-size: clamp(3rem, 6vw, 4.75rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.12;
+  color: var(--color-charcoal);
+}
+
+.page-hero__subtitle {
+  margin-top: 1.05rem;
+  margin-inline: auto;
+  max-width: 640px;
+  font-family: var(--font-editorial-sans);
+  font-size: clamp(1.06rem, 1.45vw, 1.22rem);
+  font-weight: 400;
+  color: var(--color-charcoal);
+  line-height: 1.72;
+}

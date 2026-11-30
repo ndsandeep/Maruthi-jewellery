@@ -1,0 +1,9 @@
+.home-page .page-intro__eyebrow::before,
+.home-page .page-intro__eyebrow::after {
+  display: inline-block;
+  width: 20px;
+  height: 1px;
+  margin: 0 10px 3px;
+  background: var(--color-gold-soft);
+  content: '';
+}

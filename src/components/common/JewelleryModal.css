@@ -1,0 +1,168 @@
+.jmodal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(4, 18, 13, 0.78);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.jmodal-panel {
+  position: relative;
+  width: min(920px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background-color: var(--color-cream-50);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-gold-strong);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+}
+
+.jmodal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 10;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border-gold-subtle);
+  background: rgba(6, 43, 31, 0.9);
+  color: var(--color-gold-300);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color var(--transition-base), transform var(--transition-base);
+}
+
+.jmodal-close:hover {
+  background: var(--color-gold-500);
+  color: var(--color-emerald-950);
+  transform: rotate(90deg);
+}
+
+.jmodal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.jmodal-media-col {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-espresso-950);
+}
+
+.jmodal-media {
+  flex: 1;
+  min-height: 320px;
+}
+
+.jmodal-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.jmodal-thumbs {
+  display: flex;
+  gap: 0.55rem;
+  padding: 0.75rem;
+  background-color: var(--color-cream-100);
+  border-top: 1px solid var(--border-gold-subtle);
+}
+
+.jmodal-thumb {
+  width: 58px;
+  height: 46px;
+  padding: 0;
+  border-radius: 6px;
+  border: 1.5px solid transparent;
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.jmodal-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.jmodal-thumb:hover,
+.jmodal-thumb--active {
+  opacity: 1;
+  border-color: var(--color-emerald-800);
+  transform: translateY(-1px);
+}
+
+.jmodal-content {
+  padding: clamp(1.75rem, 3.5vw, 2.75rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.jmodal-title {
+  margin-top: 0.5rem;
+  font-size: clamp(1.75rem, 3vw, 2.3rem);
+  color: var(--color-charcoal);
+}
+
+.jmodal-desc {
+  margin-top: 1rem;
+  color: var(--color-ink-muted);
+  line-height: 1.7;
+}
+
+.jmodal-specs {
+  margin-top: 1.5rem;
+  display: grid;
+  gap: 0.9rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-dark-subtle);
+}
+
+.jmodal-spec {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.jmodal-spec__icon {
+  color: var(--color-gold-600);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.jmodal-spec strong {
+  display: block;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-charcoal);
+}
+
+.jmodal-spec span {
+  font-size: 0.92rem;
+  color: var(--color-ink-muted);
+}
+
+.jmodal-actions {
+  margin-top: 1.75rem;
+}
+
+@media (max-width: 768px) {
+  .jmodal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .jmodal-media {
+    aspect-ratio: 4 / 3;
+    min-height: auto;
+  }
+}

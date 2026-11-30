@@ -1,0 +1,359 @@
+/* ==============================
+   MARUTHI JEWELLERY - HEADER
+================================= */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  min-height: 85px;
+
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 35px;
+
+  padding: 0 clamp(24px, 5vw, 90px);
+
+  background: linear-gradient(110deg,
+      #032A22 0%,
+      #063D32 50%,
+      #032A22 100%);
+
+  border-bottom: 2px solid #C5A059;
+  box-shadow: 0 5px 25px rgba(3, 42, 34, 0.15);
+}
+
+/* ==============================
+   BRAND & LOGO
+================================= */
+
+.brand {
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  color: #F8E9C8;
+  text-decoration: none;
+  transition: transform 300ms ease;
+}
+
+.brand:hover {
+  transform: translateY(-2px);
+}
+
+.brand__logo {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  mix-blend-mode: screen;
+  filter: drop-shadow(0 0 7px rgba(212, 175, 55, 0.25));
+  transition: transform 400ms ease;
+}
+
+.brand:hover .brand__logo {
+  transform: rotate(-8deg);
+}
+
+.brand__wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.brand__name {
+  font-family: var(--serif, Georgia, serif);
+  font-size: 27px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  color: #F8E9C8;
+}
+
+.brand__descriptor {
+  color: #D4AF37;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.42em;
+  line-height: 1;
+}
+
+/* ==============================
+   NAVIGATION
+================================= */
+
+.primary-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(25px, 3.2vw, 48px);
+  height: 100%;
+}
+
+.primary-nav__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  min-height: 50px;
+
+  color: #F0EDE4;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.07em;
+  text-decoration: none;
+
+  transition: color 250ms ease;
+}
+
+/* Animated gold underline */
+
+.primary-nav__link::after {
+  position: absolute;
+  right: 0;
+  bottom: 20px;
+  left: 0;
+
+  height: 1px;
+  content: "";
+
+  background: linear-gradient(90deg,
+      transparent,
+      #D4AF37,
+      transparent);
+
+  transform: scaleX(0);
+  transition: transform 300ms ease;
+}
+
+/* Decorative diamond */
+
+.primary-nav__link::before {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+
+  width: 5px;
+  height: 5px;
+
+  content: "";
+  background: #D4AF37;
+
+  transform: translateX(-50%) rotate(45deg) scale(0);
+  transition: transform 300ms ease;
+}
+
+.primary-nav__link:hover,
+.primary-nav__link.is-current {
+  color: #E6C879;
+}
+
+.primary-nav__link:hover::after,
+.primary-nav__link.is-current::after {
+  transform: scaleX(1);
+}
+
+.primary-nav__link:hover::before,
+.primary-nav__link.is-current::before {
+  transform: translateX(-50%) rotate(45deg) scale(1);
+}
+
+/* ==============================
+   EXPLORE COLLECTION BUTTON
+================================= */
+
+.header-cta {
+  position: relative;
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+
+  min-height: 45px;
+  padding: 0 22px;
+
+  border: 1px solid #C5A059;
+  border-radius: 3px;
+
+  background: transparent;
+  color: #E8D5A3;
+
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  white-space: nowrap;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  transition:
+    color 350ms ease,
+    border-color 350ms ease,
+    box-shadow 350ms ease;
+}
+
+/* Luxury gold fill animation */
+
+.header-cta::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  content: "";
+
+  background: linear-gradient(120deg,
+      #B88A3B,
+      #E8D5A3,
+      #C5A059);
+
+  transform: translateX(-101%);
+  transition: transform 350ms ease;
+}
+
+.header-cta:hover::before {
+  transform: translateX(0);
+}
+
+.header-cta:hover {
+  color: #032A22;
+  border-color: #E8D5A3;
+  box-shadow: 0 4px 20px rgba(212, 175, 55, 0.2);
+}
+
+.header-cta svg {
+  width: 16px;
+  height: 16px;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.4;
+
+  transition: transform 300ms ease;
+}
+
+.header-cta:hover svg {
+  transform: translateX(4px);
+}
+
+/* Keyboard accessibility */
+
+.brand:focus-visible,
+.primary-nav__link:focus-visible,
+.header-cta:focus-visible {
+  outline: 2px solid #E8D5A3;
+  outline-offset: 5px;
+}
+
+/* ==============================
+   TABLET RESPONSIVE
+================================= */
+
+@media (max-width: 900px) {
+  .site-header {
+    grid-template-columns: 1fr auto;
+    gap: 0 20px;
+    padding: 20px 30px 0;
+  }
+
+  .brand {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .header-cta {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .primary-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+
+    min-height: 60px;
+    margin-top: 16px;
+    gap: clamp(20px, 7vw, 55px);
+
+    border-top: 1px solid rgba(212, 175, 55, 0.2);
+  }
+
+  .primary-nav__link::after {
+    bottom: 10px;
+  }
+
+  .primary-nav__link::before {
+    bottom: 8px;
+  }
+}
+
+/* ==============================
+   MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 520px) {
+  .site-header {
+    gap: 0 8px;
+    padding: 16px 18px 0;
+  }
+
+  .brand {
+    gap: 7px;
+  }
+
+  .brand__logo {
+    width: 32px;
+    height: 32px;
+  }
+
+  .brand__name {
+    font-size: 18px;
+    letter-spacing: 0.1em;
+  }
+
+  .brand__descriptor {
+    font-size: 7px;
+    letter-spacing: 0.3em;
+  }
+
+  .header-cta {
+    min-height: 35px;
+    gap: 6px;
+    padding: 0 9px;
+    font-size: 9px;
+  }
+
+  .header-cta svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .primary-nav {
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 48px;
+    margin-top: 12px;
+  }
+
+  .primary-nav__link {
+    font-size: 11px;
+    letter-spacing: 0.02em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .brand,
+  .brand__logo,
+  .primary-nav__link,
+  .primary-nav__link::before,
+  .primary-nav__link::after,
+  .header-cta,
+  .header-cta::before,
+  .header-cta svg {
+    transition: none;
+  }
+}

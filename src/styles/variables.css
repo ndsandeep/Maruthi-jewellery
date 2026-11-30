@@ -1,0 +1,78 @@
+:root {
+  /* Refined Light Champagne, Ivory & Warm White Palette */
+  --color-white: #ffffff;
+  --color-cream-50: #fdfbf7;
+  --color-cream-100: #faf6ee;
+  --color-cream-200: #f4ede0;
+  --color-cream-300: #ebe1cf;
+
+  /* Soft Emerald Accents (used selectively, never heavy) */
+  --color-emerald-950: #0a3326;
+  --color-emerald-900: #0d4231;
+  --color-emerald-800: #11543f;
+  --color-emerald-700: #15664c;
+  --color-emerald-soft: #eef4f1;
+
+  /* Pale & Antique Gold Accents */
+  --color-gold-200: #f7ebca;
+  --color-gold-300: #ebd392;
+  --color-gold-400: #d6b461;
+  --color-gold-500: #c19a42;
+  --color-gold-600: #9f7c2c;
+  --color-gold-700: #7c5e1c;
+
+  /* Curated Middle-Section Jewel Accents */
+  --color-jewel-red: #b23a48;
+  --color-jewel-sapphire: #26547c;
+  --color-jewel-gold: #ffd166;
+  --color-jewel-plum: #8b4e76;
+  --color-jewel-rose: #bd4b73;
+  --color-jewel-teal: #1d6f5f;
+
+  /* Typography Neutrals */
+  --color-espresso-950: #1f1a14;
+  --color-charcoal: #26231e;
+  --color-ink-muted: #5e584e;
+  --color-text-light: #fdfbf7;
+  --color-text-light-muted: #e9e2d3;
+
+  /* Thin, Subtle Borders & Separators */
+  --border-gold-subtle: rgba(193, 154, 66, 0.22);
+  --border-gold-strong: rgba(193, 154, 66, 0.45);
+  --border-light-subtle: rgba(38, 35, 30, 0.08);
+
+  /* Editorial Multi-Font Stack */
+  --font-vegawanty: 'Vegawanty', 'Bodoni Moda', Georgia, serif;
+  --font-agrave: 'Agrave Pro', 'Instrument Serif', Georgia, serif;
+  --font-aalto: 'Aalto Display', 'Playfair Display', Georgia, serif;
+  --font-galgo: 'Galgo Condensed', 'Barlow Condensed', sans-serif;
+  --font-nohemi: 'NOHEMI', 'Syne', sans-serif;
+  --font-humane: 'Humane', 'Antonio', sans-serif;
+  --font-junicode: 'Junicode Bold Condensed', 'Cinzel', Georgia, serif;
+  --font-harmond: 'Harmond', 'Cormorant Garamond', Georgia, serif;
+  --font-milky: 'Milky Walky', 'Fraunces', Georgia, serif;
+  --font-bosch: 'Bosch Display', 'Bebas Neue', sans-serif;
+
+  --font-display: 'Bodoni Moda', 'Cormorant Garamond', Georgia, serif;
+  --font-condensed: 'Barlow Condensed', 'Outfit', sans-serif;
+  --font-editorial-sans: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Spacing & Consistent Centered Layout */
+  --container-max: 1240px;
+  --container-pad: clamp(1.25rem, 4vw, 3rem);
+  --section-py: clamp(3.5rem, 6vw, 5.25rem);
+
+  /* Radii & Soft Diffused Shadows */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --shadow-soft: 0 6px 20px rgba(38, 35, 30, 0.045);
+  --shadow-card: 0 12px 30px rgba(38, 35, 30, 0.075);
+  --shadow-gold-glow: 0 6px 20px rgba(193, 154, 66, 0.18);
+
+  /* Transitions */
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-base: 0.32s var(--ease-luxury);
+}
