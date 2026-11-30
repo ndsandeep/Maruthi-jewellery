@@ -225,4 +225,12 @@
   .form-row {
     grid-template-columns: 1fr;
   }
+
+  .contact-form-card {
+    padding: 1.35rem;
+  }
+
+  .map-card {
+    height: 260px;
+  }
 }

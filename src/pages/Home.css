@@ -552,20 +552,50 @@
 
 @media (max-width: 580px) {
   .hero {
-    min-height: 82svh;
+    min-height: 78svh;
     padding-top: 6rem;
     padding-bottom: 3rem;
   }
 
-  .world-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
+  .hero__bg-img {
+    object-position: 65% 20%;
   }
 
-  .category-grid,
+  .hero__content {
+    text-align: center;
+    margin-inline: auto;
+  }
+
+  .hero__subtitle {
+    margin-inline: auto;
+  }
+
+  .hero__actions {
+    justify-content: center;
+  }
+
+  .world-grid,
+  .category-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.85rem;
+  }
+
+  .category-card__footer {
+    padding: 0.75rem 0.8rem;
+  }
+
+  .category-card__title {
+    font-size: 1.05rem;
+  }
+
   .showcase-grid-4,
   .mood-grid,
   .values-grid {
     grid-template-columns: 1fr;
+  }
+
+  .showroom-cta__media {
+    min-height: 220px;
+    aspect-ratio: 16 / 10;
   }
 }

@@ -125,5 +125,30 @@
 @media (max-width: 580px) {
   .site-footer__grid {
     grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .site-footer__brand,
+  .site-footer__col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .site-footer__desc {
+    margin-inline: auto;
+  }
+
+  .site-footer__socials {
+    justify-content: center;
+  }
+
+  .site-footer__contact li {
+    justify-content: center;
+  }
+
+  .site-footer__bottom-inner {
+    justify-content: center;
+    text-align: center;
   }
 }

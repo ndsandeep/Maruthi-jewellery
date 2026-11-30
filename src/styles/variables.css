@@ -60,8 +60,8 @@
 
   /* Spacing & Consistent Centered Layout */
   --container-max: 1240px;
-  --container-pad: clamp(1.25rem, 4vw, 3rem);
-  --section-py: clamp(3.5rem, 6vw, 5.25rem);
+  --container-pad: clamp(1rem, 4vw, 3rem);
+  --section-py: clamp(2.75rem, 6vw, 5.25rem);
 
   /* Radii & Soft Diffused Shadows */
   --radius-sm: 6px;

@@ -56,6 +56,17 @@ p {
   margin: 0;
 }
 
+.app-shell {
+  overflow-x: clip;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-shell > main {
+  flex: 1;
+}
+
 .container {
   width: min(var(--container-max), calc(100% - var(--container-pad) * 2));
   margin-inline: auto;
