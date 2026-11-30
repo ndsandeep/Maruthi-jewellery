@@ -184,3 +184,53 @@
   color: var(--color-gold-600);
   transform: translateX(2px);
 }
+
+@media (max-width: 580px) {
+  .jewellery-card__tag {
+    top: 0.45rem;
+    left: 0.45rem;
+    padding: 0.18rem 0.5rem;
+    font-size: 0.58rem;
+  }
+
+  .jewellery-card__thumbs {
+    left: 0.45rem;
+    right: 0.45rem;
+    bottom: 0.45rem;
+  }
+
+  .jewellery-card__thumb-btn {
+    width: 22px;
+    height: 22px;
+  }
+
+  .jewellery-card__body {
+    padding: 0.75rem 0.8rem;
+    gap: 0.55rem;
+  }
+
+  .jewellery-card__title {
+    font-size: 1.02rem;
+    line-height: 1.2;
+  }
+
+  .jewellery-card__desc {
+    font-size: 0.74rem;
+    line-height: 1.45;
+  }
+
+  .jewellery-card__footer {
+    padding-top: 0.55rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+  }
+
+  .jewellery-card__metal {
+    font-size: 0.68rem;
+  }
+
+  .jewellery-card__explore {
+    font-size: 0.72rem;
+  }
+}

@@ -128,10 +128,15 @@
   }
 
   .site-footer__grid {
-    grid-template-columns: 1fr;
-    gap: 1.75rem;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem 1.25rem;
     padding-bottom: 2rem;
     text-align: center;
+  }
+
+  .site-footer__brand,
+  .site-footer__col:last-child {
+    grid-column: 1 / -1;
   }
 
   .site-footer__brand,

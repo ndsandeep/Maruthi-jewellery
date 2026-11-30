@@ -441,8 +441,27 @@
 
   .story-pillars,
   .timeline,
+  .traditions-grid,
   .story-values-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.85rem;
+  }
+
+  .tradition-card,
+  .story-value-card {
+    padding: 1.15rem 0.9rem;
+  }
+
+  .tradition-card__title,
+  .story-value-card h3 {
+    font-size: 1.1rem;
+  }
+
+  .tradition-card__desc,
+  .story-value-card p,
+  .timeline-item__desc {
+    font-size: 0.78rem;
+    line-height: 1.5;
   }
 
   .vision-box {
