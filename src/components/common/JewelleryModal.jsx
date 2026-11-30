@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { X, Sparkles, ShieldCheck } from 'lucide-react'
+import { X, Sparkles, ShieldCheck, Tag, Scale, CheckCircle2, MessageCircle } from 'lucide-react'
 import Button from './Button'
+import { BRAND_INFO } from '../../data/story'
 import './JewelleryModal.css'
 
 function JewelleryModal({ item, onClose }) {
@@ -22,6 +23,11 @@ function JewelleryModal({ item, onClose }) {
   }, [item, onClose])
 
   const activeImage = gallery[selectedIdx] || item?.image
+
+  const whatsappText = item
+    ? `Hello Maruthi Jewellery, I would like to enquire about:\n• Product: ${item.title}\n• Product ID: ${item.productId}\n• Indicative Price: ${item.price}\n• Metal: ${item.metal}`
+    : ''
+  const whatsappUrl = `https://wa.me/${BRAND_INFO.whatsapp}?text=${encodeURIComponent(whatsappText)}`
 
   return (
     <AnimatePresence>
@@ -78,37 +84,87 @@ function JewelleryModal({ item, onClose }) {
               </div>
 
               <div className="jmodal-content">
-                <span className="eyebrow">{item.category}</span>
+                <div className="jmodal-top-meta">
+                  <span className="eyebrow">{item.category}</span>
+                  {item.productId && (
+                    <span className="jmodal-pid">ID: {item.productId}</span>
+                  )}
+                </div>
+
                 <h2 id="jmodal-title" className="jmodal-title">
                   {item.title}
                 </h2>
+
+                {item.price && (
+                  <div className="jmodal-price-row">
+                    <span className="jmodal-price">{item.price}</span>
+                    <span className="jmodal-price-note">Indicative Showroom Price</span>
+                  </div>
+                )}
+
                 <p className="jmodal-desc">{item.description}</p>
 
                 <div className="jmodal-specs">
+                  {item.productId && (
+                    <div className="jmodal-spec">
+                      <Tag size={17} className="jmodal-spec__icon" aria-hidden="true" />
+                      <div>
+                        <strong>Product ID</strong>
+                        <span>{item.productId}</span>
+                      </div>
+                    </div>
+                  )}
+                  {item.weight && (
+                    <div className="jmodal-spec">
+                      <Scale size={17} className="jmodal-spec__icon" aria-hidden="true" />
+                      <div>
+                        <strong>Approx. Weight / Specs</strong>
+                        <span>{item.weight}</span>
+                      </div>
+                    </div>
+                  )}
                   <div className="jmodal-spec">
-                    <ShieldCheck size={18} className="jmodal-spec__icon" aria-hidden="true" />
+                    <ShieldCheck size={17} className="jmodal-spec__icon" aria-hidden="true" />
                     <div>
                       <strong>Metal &amp; Purity</strong>
                       <span>{item.metal}</span>
                     </div>
                   </div>
                   <div className="jmodal-spec">
-                    <Sparkles size={18} className="jmodal-spec__icon" aria-hidden="true" />
+                    <Sparkles size={17} className="jmodal-spec__icon" aria-hidden="true" />
                     <div>
                       <strong>Craftsmanship</strong>
                       <span>{item.craftsmanship}</span>
                     </div>
                   </div>
+                  {item.availability && (
+                    <div className="jmodal-spec">
+                      <CheckCircle2 size={17} className="jmodal-spec__icon" aria-hidden="true" />
+                      <div>
+                        <strong>Availability</strong>
+                        <span>{item.availability}</span>
+                      </div>
+                    </div>
+                  )}
                 </div>
 
                 <div className="jmodal-actions">
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="jmodal-wa-btn"
+                  >
+                    <MessageCircle size={17} aria-hidden="true" />
+                    <span>Enquire on WhatsApp</span>
+                  </a>
                   <Button
                     to="/contact"
-                    state={{ pieceName: item.title }}
-                    variant="gold"
+                    state={{ pieceName: `${item.title} (${item.productId})` }}
+                    variant="emerald"
                     onClick={onClose}
                   >
-                    Enquire in Showroom
+                    Visit Showroom
                   </Button>
                 </div>
               </div>

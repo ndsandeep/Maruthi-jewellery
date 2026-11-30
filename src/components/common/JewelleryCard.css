@@ -136,6 +136,21 @@
   flex: 1;
 }
 
+.jewellery-card__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+
+.jewellery-card__pid {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--color-gold-700);
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
 .jewellery-card__title {
   font-family: var(--font-display);
   font-size: 1.3rem;

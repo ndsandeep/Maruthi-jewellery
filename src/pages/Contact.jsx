@@ -8,6 +8,7 @@ import {
   Clock,
   CheckCircle2,
   AlertCircle,
+  MessageCircle,
 } from 'lucide-react'
 import SocialLinks from '../components/common/SocialLinks'
 import PageTransition from '../components/animations/PageTransition'
@@ -150,6 +151,23 @@ function Contact() {
                     <strong>Phone</strong>
                     <a href={`tel:${BRAND_INFO.phone.replace(/\s+/g, '')}`}>{BRAND_INFO.phone}</a>
                     <span className="contact-detail__sub">{BRAND_INFO.hours}</span>
+                  </div>
+                </div>
+
+                <div className="contact-detail">
+                  <span className="contact-detail__icon" aria-hidden="true">
+                    <MessageCircle size={18} />
+                  </span>
+                  <div>
+                    <strong>WhatsApp</strong>
+                    <a
+                      href={`https://wa.me/${BRAND_INFO.whatsapp}`}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {BRAND_INFO.whatsappDisplay}
+                    </a>
+                    <span className="contact-detail__sub">Direct jewellery enquiries</span>
                   </div>
                 </div>
 

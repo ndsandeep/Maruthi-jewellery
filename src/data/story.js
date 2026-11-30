@@ -3,6 +3,8 @@ export const BRAND_INFO = {
   tagline: 'Timeless Elegance & Heritage Craftsmanship',
   announcement: 'Crafted Jewellery for Every Occasion • BIS Hallmarked Purity • Custom Bespoke Designs',
   phone: '+91 98765 43210',
+  whatsapp: '919441083075',
+  whatsappDisplay: '+91 94410 83075',
   email: 'info@maruthijewellery.com',
   address: 'Main Road, Hyderabad, Telangana - 500001',
   hours: 'Mon – Sat: 10:00 AM – 8:00 PM',

@@ -68,7 +68,10 @@ function JewelleryCard({ item, index = 0, onExplore }) {
         aria-label={`View details for ${item.title}`}
       >
         <div className="jewellery-card__info">
-          <h3 className="jewellery-card__title">{item.title}</h3>
+          <div className="jewellery-card__head">
+            <h3 className="jewellery-card__title">{item.title}</h3>
+            {item.productId && <span className="jewellery-card__pid">{item.productId}</span>}
+          </div>
           <p className="jewellery-card__desc">{item.description}</p>
         </div>
         <div className="jewellery-card__footer">

@@ -1,7 +1,7 @@
 import { useState, useRef } from 'react'
 import { useSearchParams, Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Gem } from 'lucide-react'
+import { Gem, Search, X } from 'lucide-react'
 import PageTransition from '../components/animations/PageTransition'
 import PageHero from '../components/common/PageHero'
 import SectionHeading from '../components/common/SectionHeading'
@@ -50,6 +50,7 @@ const TRENDING_EDITORIAL = [
 function Jewellery() {
   const [searchParams, setSearchParams] = useSearchParams()
   const activeCategory = searchParams.get('category') || 'all'
+  const [searchQuery, setSearchQuery] = useState('')
   const [selectedPiece, setSelectedPiece] = useState(null)
   const catalogueRef = useRef(null)
 
@@ -62,10 +63,19 @@ function Jewellery() {
     catalogueRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
-  const filteredItems =
-    activeCategory === 'all'
-      ? JEWELLERY_ITEMS
-      : JEWELLERY_ITEMS.filter((item) => item.tags.includes(activeCategory))
+  const normalizedQuery = searchQuery.trim().toLowerCase()
+  const filteredItems = JEWELLERY_ITEMS.filter((item) => {
+    const matchesCategory = activeCategory === 'all' || item.tags.includes(activeCategory)
+    if (!matchesCategory) return false
+    if (!normalizedQuery) return true
+    return (
+      item.title.toLowerCase().includes(normalizedQuery) ||
+      item.category.toLowerCase().includes(normalizedQuery) ||
+      item.metal.toLowerCase().includes(normalizedQuery) ||
+      (item.productId && item.productId.toLowerCase().includes(normalizedQuery)) ||
+      item.description.toLowerCase().includes(normalizedQuery)
+    )
+  })
 
   const activeLabel =
     COLLECTION_CATEGORIES.find((c) => c.id === activeCategory)?.label || 'All Jewellery'
@@ -80,9 +90,32 @@ function Jewellery() {
         variant="jewellery"
       />
 
-      {/* 2. Category Filter Bar + Showcase Grid */}
+      {/* 2. Search Bar + Category Filter Bar + Showcase Grid */}
       <section ref={catalogueRef} className="section section--ivory">
         <div className="container">
+          <div className="jewellery-search-wrap">
+            <div className="jewellery-search">
+              <Search size={18} className="jewellery-search__icon" aria-hidden="true" />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search by jewellery name, product ID (e.g. MJ-TM-101), or metal..."
+                aria-label="Search jewellery collections"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  className="jewellery-search__clear"
+                  onClick={() => setSearchQuery('')}
+                  aria-label="Clear search"
+                >
+                  <X size={16} />
+                </button>
+              )}
+            </div>
+          </div>
+
           <div className="category-filter-bar" role="tablist" aria-label="Jewellery categories">
             {COLLECTION_CATEGORIES.map((cat) => (
               <button
@@ -108,7 +141,7 @@ function Jewellery() {
           />
 
           <motion.div
-            key={activeCategory}
+            key={`${activeCategory}-${normalizedQuery}`}
             className="jewellery-grid"
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -123,6 +156,21 @@ function Jewellery() {
               />
             ))}
           </motion.div>
+
+          {filteredItems.length === 0 && (
+            <div className="jewellery-empty">
+              <p>No jewellery pieces matched &ldquo;{searchQuery}&rdquo; in this category.</p>
+              <Button
+                variant="emerald"
+                onClick={() => {
+                  setSearchQuery('')
+                  handleCategoryChange('all')
+                }}
+              >
+                Reset Search &amp; Filters
+              </Button>
+            </div>
+          )}
         </div>
       </section>
 

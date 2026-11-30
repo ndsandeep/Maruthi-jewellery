@@ -1,3 +1,69 @@
+/* Search Bar */
+.jewellery-search-wrap {
+  max-width: 620px;
+  margin-inline: auto;
+  margin-bottom: 1.35rem;
+}
+
+.jewellery-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background-color: var(--color-white);
+  border: 1px solid var(--border-gold-strong);
+  border-radius: var(--radius-pill);
+  padding: 0.25rem 0.9rem;
+  box-shadow: var(--shadow-soft);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.jewellery-search:focus-within {
+  border-color: var(--color-emerald-800);
+  box-shadow: 0 0 0 3px rgba(17, 84, 63, 0.1);
+}
+
+.jewellery-search__icon {
+  color: var(--color-gold-600);
+  flex-shrink: 0;
+}
+
+.jewellery-search input {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 0.65rem 0.75rem;
+  font-size: 0.92rem;
+  color: var(--color-charcoal);
+}
+
+.jewellery-search input:focus {
+  outline: none;
+}
+
+.jewellery-search__clear {
+  border: 0;
+  background: var(--color-cream-200);
+  color: var(--color-charcoal);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.jewellery-empty {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  color: var(--color-ink-muted);
+}
+
 .category-filter-bar {
   display: flex;
   flex-wrap: wrap;

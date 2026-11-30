@@ -101,30 +101,70 @@
 }
 
 .jmodal-content {
-  padding: clamp(1.75rem, 3.5vw, 2.75rem);
+  padding: clamp(1.5rem, 3.2vw, 2.5rem);
   display: flex;
   flex-direction: column;
   justify-content: center;
 }
 
-.jmodal-title {
-  margin-top: 0.5rem;
-  font-size: clamp(1.75rem, 3vw, 2.3rem);
+.jmodal-top-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.jmodal-pid {
+  padding: 0.22rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-cream-200);
+  border: 1px solid var(--border-gold-subtle);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   color: var(--color-charcoal);
 }
 
-.jmodal-desc {
-  margin-top: 1rem;
+.jmodal-title {
+  margin-top: 0.45rem;
+  font-size: clamp(1.65rem, 3vw, 2.15rem);
+  color: var(--color-charcoal);
+}
+
+.jmodal-price-row {
+  margin-top: 0.55rem;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.jmodal-price {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: var(--color-emerald-800);
+}
+
+.jmodal-price-note {
+  font-size: 0.76rem;
   color: var(--color-ink-muted);
-  line-height: 1.7;
+}
+
+.jmodal-desc {
+  margin-top: 0.75rem;
+  font-size: 0.92rem;
+  color: var(--color-ink-muted);
+  line-height: 1.65;
 }
 
 .jmodal-specs {
-  margin-top: 1.5rem;
+  margin-top: 1.15rem;
   display: grid;
-  gap: 0.9rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--border-dark-subtle);
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-light-subtle);
 }
 
 .jmodal-spec {
@@ -141,19 +181,41 @@
 
 .jmodal-spec strong {
   display: block;
-  font-size: 0.82rem;
+  font-size: 0.76rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--color-charcoal);
 }
 
 .jmodal-spec span {
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   color: var(--color-ink-muted);
 }
 
 .jmodal-actions {
-  margin-top: 1.75rem;
+  margin-top: 1.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.jmodal-wa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.4rem;
+  border-radius: var(--radius-sm);
+  background-color: #1f8f4e;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.jmodal-wa-btn:hover {
+  background-color: #17753e;
+  transform: translateY(-2px);
 }
 
 @media (max-width: 768px) {

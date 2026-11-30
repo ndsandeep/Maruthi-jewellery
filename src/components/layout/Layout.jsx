@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import Header from './Header'
 import Footer from './Footer'
+import WhatsAppFloat from '../common/WhatsAppFloat'
 
 function Layout({ children }) {
   const { pathname } = useLocation()
@@ -15,6 +16,7 @@ function Layout({ children }) {
       <Header />
       <main id="main-content">{children}</main>
       <Footer />
+      <WhatsAppFloat />
     </div>
   )
 }
