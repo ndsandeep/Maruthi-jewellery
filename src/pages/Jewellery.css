@@ -220,11 +220,14 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.7s var(--ease-luxury);
+  animation: cardZoomBreath 8s ease-in-out infinite;
+  transition: transform 0.48s var(--ease-luxury);
 }
 
-.specials-panel:hover img {
-  transform: scale(1.1);
+.specials-panel:hover img,
+.specials-panel:active img {
+  animation-play-state: paused;
+  transform: scale(1.16);
 }
 
 .specials-panel__scrim {
@@ -278,7 +281,8 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.65s var(--ease-luxury);
+  animation: cardZoomBreath 7s ease-in-out infinite;
+  transition: transform 0.48s var(--ease-luxury);
 }
 
 .match-tile:hover .match-tile__media,
@@ -287,8 +291,10 @@
   transform: translateY(-3px);
 }
 
-.match-tile:hover .match-tile__media img {
-  transform: scale(1.1);
+.match-tile:hover .match-tile__media img,
+.match-tile:active .match-tile__media img {
+  animation-play-state: paused;
+  transform: scale(1.16);
 }
 
 .match-tile__count-box {
@@ -353,11 +359,14 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.65s var(--ease-luxury);
+  animation: cardZoomBreath 7.5s ease-in-out infinite;
+  transition: transform 0.48s var(--ease-luxury);
 }
 
-.trending-editorial-item:hover .trending-editorial-item__media img {
-  transform: scale(1.1);
+.trending-editorial-item:hover .trending-editorial-item__media img,
+.trending-editorial-item:active .trending-editorial-item__media img {
+  animation-play-state: paused;
+  transform: scale(1.16);
 }
 
 .trending-editorial-item__title {
@@ -393,11 +402,14 @@
   height: 100%;
   object-fit: cover;
   object-position: center top;
-  transition: transform 0.65s var(--ease-luxury);
+  animation: cardZoomBreath 7.5s ease-in-out infinite;
+  transition: transform 0.48s var(--ease-luxury);
 }
 
-.jworld-tile:hover .jworld-tile__media img {
-  transform: scale(1.1);
+.jworld-tile:hover .jworld-tile__media img,
+.jworld-tile:active .jworld-tile__media img {
+  animation-play-state: paused;
+  transform: scale(1.16);
 }
 
 .jworld-tile__pill {

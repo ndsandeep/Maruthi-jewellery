@@ -150,11 +150,14 @@
   height: 100%;
   object-fit: cover;
   object-position: center top;
-  transition: transform 0.65s var(--ease-luxury);
+  animation: cardZoomBreath 7.5s ease-in-out infinite;
+  transition: transform 0.48s var(--ease-luxury);
 }
 
-.world-card:hover .world-card__media img {
-  transform: scale(1.1);
+.world-card:hover .world-card__media img,
+.world-card:active .world-card__media img {
+  animation-play-state: paused;
+  transform: scale(1.16);
 }
 
 .world-card__label {
@@ -222,11 +225,14 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.65s var(--ease-luxury);
+  animation: cardZoomBreath 7s ease-in-out infinite;
+  transition: transform 0.48s var(--ease-luxury);
 }
 
-.category-card:hover .category-card__media img {
-  transform: scale(1.1);
+.category-card:hover .category-card__media img,
+.category-card:active .category-card__media img {
+  animation-play-state: paused;
+  transform: scale(1.16);
 }
 
 .category-card__footer {
@@ -349,11 +355,14 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.65s var(--ease-luxury);
+  animation: cardZoomBreath 8s ease-in-out infinite;
+  transition: transform 0.48s var(--ease-luxury);
 }
 
-.mood-card:hover .mood-card__media img {
-  transform: scale(1.1);
+.mood-card:hover .mood-card__media img,
+.mood-card:active .mood-card__media img {
+  animation-play-state: paused;
+  transform: scale(1.16);
 }
 
 .mood-card__body {
@@ -554,9 +563,9 @@
 
 @media (max-width: 580px) {
   .hero {
-    min-height: 74svh;
-    padding-top: 7.25rem;
-    padding-bottom: 2.5rem;
+    min-height: 70svh;
+    padding-top: 6rem;
+    padding-bottom: 2.25rem;
   }
 
   .hero__bg-img {

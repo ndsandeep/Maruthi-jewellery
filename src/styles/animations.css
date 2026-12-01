@@ -17,6 +17,16 @@
   }
 }
 
+@keyframes cardZoomBreath {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
 .gold-shimmer {
   position: relative;
   overflow: hidden;
