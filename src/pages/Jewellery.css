@@ -111,7 +111,7 @@
   gap: 1.75rem;
 }
 
-/* Maruthi Special's Editorial Banner + Overlapping Photo Panels */
+/* Maruti Special's Editorial Banner + Overlapping Photo Panels */
 .specials-editorial {
   background-color: var(--color-white);
   padding-bottom: clamp(3.5rem, 6vw, 5rem);
@@ -224,7 +224,7 @@
 }
 
 .specials-panel:hover img {
-  transform: scale(1.05);
+  transform: scale(1.1);
 }
 
 .specials-panel__scrim {
@@ -288,7 +288,7 @@
 }
 
 .match-tile:hover .match-tile__media img {
-  transform: scale(1.06);
+  transform: scale(1.1);
 }
 
 .match-tile__count-box {
@@ -357,7 +357,7 @@
 }
 
 .trending-editorial-item:hover .trending-editorial-item__media img {
-  transform: scale(1.05);
+  transform: scale(1.1);
 }
 
 .trending-editorial-item__title {
@@ -368,7 +368,7 @@
   color: var(--color-charcoal);
 }
 
-/* Maruthi's World */
+/* Maruti's World */
 .jworld-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -397,7 +397,7 @@
 }
 
 .jworld-tile:hover .jworld-tile__media img {
-  transform: scale(1.05);
+  transform: scale(1.1);
 }
 
 .jworld-tile__pill {

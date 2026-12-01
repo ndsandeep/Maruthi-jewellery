@@ -25,7 +25,7 @@ function JewelleryModal({ item, onClose }) {
   const activeImage = gallery[selectedIdx] || item?.image
 
   const whatsappText = item
-    ? `Hello Maruthi Jewellery, I would like to enquire about:\n• Product: ${item.title}\n• Product ID: ${item.productId}\n• Indicative Price: ${item.price}\n• Metal: ${item.metal}`
+    ? `Hello Maruti Jewellery, I would like to enquire about:\n• Product: ${item.title}\n• Product ID: ${item.productId}\n• Indicative Price: ${item.price}\n• Metal: ${item.metal}`
     : ''
   const whatsappUrl = `https://wa.me/${BRAND_INFO.whatsapp}?text=${encodeURIComponent(whatsappText)}`
 

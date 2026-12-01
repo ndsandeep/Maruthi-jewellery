@@ -1,19 +1,18 @@
 import { useState, useRef } from 'react'
-import { useSearchParams, Link } from 'react-router-dom'
+import { useSearchParams, Link, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Gem, Search, X } from 'lucide-react'
 import PageTransition from '../components/animations/PageTransition'
 import PageHero from '../components/common/PageHero'
 import SectionHeading from '../components/common/SectionHeading'
 import JewelleryCard from '../components/common/JewelleryCard'
-import JewelleryModal from '../components/common/JewelleryModal'
 import Reveal from '../components/animations/Reveal'
 import Button from '../components/common/Button'
 import {
   COLLECTION_CATEGORIES,
-  JEWELLERY_ITEMS,
   JEWELLERY_WORLD_CARDS,
 } from '../data/collections'
+import { getStoreItems } from '../utils/adminStore'
 import './Jewellery.css'
 
 const PERFECT_MATCH_TILES = [
@@ -26,33 +25,14 @@ const PERFECT_MATCH_TILES = [
   { id: 'necklaces', label: 'NECKLACES', image: '/images/necklace-royal.jpg' },
 ]
 
-const TRENDING_EDITORIAL = [
-  {
-    id: 'auspicious',
-    title: 'Auspicious Occasion',
-    image: '/images/necklace-royal.jpg',
-    item: JEWELLERY_ITEMS[0],
-  },
-  {
-    id: 'gifting',
-    title: 'Gifting Jewellery',
-    image: '/images/bangles-gold.jpg',
-    item: JEWELLERY_ITEMS[2],
-  },
-  {
-    id: 'contemporary-edit',
-    title: 'Contemporary Edit',
-    image: '/images/platinum-jewellery.jpg',
-    item: JEWELLERY_ITEMS[5],
-  },
-]
-
 function Jewellery() {
+  const navigate = useNavigate()
   const [searchParams, setSearchParams] = useSearchParams()
   const activeCategory = searchParams.get('category') || 'all'
-  const [searchQuery, setSearchQuery] = useState('')
-  const [selectedPiece, setSelectedPiece] = useState(null)
+  const urlQuery = searchParams.get('q') || ''
+  const [searchQuery, setSearchQuery] = useState(urlQuery)
   const catalogueRef = useRef(null)
+  const storeItems = getStoreItems()
 
   const handleCategoryChange = (catId) => {
     if (catId === 'all') {
@@ -64,8 +44,8 @@ function Jewellery() {
   }
 
   const normalizedQuery = searchQuery.trim().toLowerCase()
-  const filteredItems = JEWELLERY_ITEMS.filter((item) => {
-    const matchesCategory = activeCategory === 'all' || item.tags.includes(activeCategory)
+  const filteredItems = storeItems.filter((item) => {
+    const matchesCategory = activeCategory === 'all' || item.tags?.includes(activeCategory)
     if (!matchesCategory) return false
     if (!normalizedQuery) return true
     return (
@@ -76,6 +56,27 @@ function Jewellery() {
       item.description.toLowerCase().includes(normalizedQuery)
     )
   })
+
+  const trendingEditorial = [
+    {
+      id: 'auspicious',
+      title: 'Auspicious Occasion',
+      image: '/images/necklace-royal.jpg',
+      item: storeItems[0],
+    },
+    {
+      id: 'gifting',
+      title: 'Gifting Jewellery',
+      image: '/images/bangles-gold.jpg',
+      item: storeItems[2] || storeItems[0],
+    },
+    {
+      id: 'contemporary-edit',
+      title: 'Contemporary Edit',
+      image: '/images/platinum-jewellery.jpg',
+      item: storeItems[5] || storeItems[0],
+    },
+  ]
 
   const activeLabel =
     COLLECTION_CATEGORIES.find((c) => c.id === activeCategory)?.label || 'All Jewellery'
@@ -88,6 +89,7 @@ function Jewellery() {
         subtitle="Timeless designs in hallmarked gold, natural diamonds, and 950 platinum — crafted for every moment."
         image="/images/necklace-royal.jpg"
         variant="jewellery"
+        textAnimation="pressure"
       />
 
       {/* 2. Search Bar + Category Filter Bar + Showcase Grid */}
@@ -136,7 +138,7 @@ function Jewellery() {
             title={activeLabel}
             fontVariant="nohemi"
             headingColor="#14213d"
-            textAnimation="fold"
+            textAnimation="curved"
             subtitle="Select any piece to explore its metal purity, craftsmanship details, and bespoke showroom availability."
           />
 
@@ -152,7 +154,6 @@ function Jewellery() {
                 key={item.id}
                 item={item}
                 index={idx}
-                onExplore={setSelectedPiece}
               />
             ))}
           </motion.div>
@@ -174,7 +175,7 @@ function Jewellery() {
         </div>
       </section>
 
-      {/* 3. Maruthi Special's (Editorial Banner + Overlapping Two-Photo Showcase) */}
+      {/* 3. Maruti Special's (Editorial Banner + Overlapping Two-Photo Showcase) */}
       <section className="specials-editorial">
         <div className="specials-banner">
           <div className="specials-banner__bg" aria-hidden="true">
@@ -191,7 +192,7 @@ function Jewellery() {
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             >
               <div className="specials-banner__head">
-                <h2 className="specials-banner__title">Maruthi Special&apos;s</h2>
+                <h2 className="specials-banner__title">Maruti Special&apos;s</h2>
                 <span className="specials-banner__pill">
                   <Gem size={13} aria-hidden="true" />
                   <span>Gold &amp; Diamonds</span>
@@ -214,7 +215,7 @@ function Jewellery() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            onClick={() => setSelectedPiece(JEWELLERY_ITEMS[0])}
+            onClick={() => navigate(`/jewellery/${storeItems[0]?.id || ''}`)}
           >
             <img src="/images/bridal-set.jpg" alt="Temple & Bridal Gold" loading="lazy" />
             <div className="specials-panel__scrim" aria-hidden="true" />
@@ -228,7 +229,7 @@ function Jewellery() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            onClick={() => setSelectedPiece(JEWELLERY_ITEMS[3])}
+            onClick={() => navigate(`/jewellery/${(storeItems[3] || storeItems[0])?.id || ''}`)}
           >
             <img src="/images/platinum-jewellery.jpg" alt="Diamond Rings & Platinum" loading="lazy" />
             <div className="specials-panel__scrim" aria-hidden="true" />
@@ -294,12 +295,12 @@ function Jewellery() {
           />
 
           <div className="trending-editorial-grid">
-            {TRENDING_EDITORIAL.map((entry, idx) => (
+            {trendingEditorial.map((entry, idx) => (
               <motion.button
                 key={entry.id}
                 type="button"
                 className="trending-editorial-item"
-                onClick={() => setSelectedPiece(entry.item)}
+                onClick={() => navigate(`/jewellery/${entry.item.id}`)}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-30px' }}
@@ -315,12 +316,12 @@ function Jewellery() {
         </div>
       </section>
 
-      {/* 6. Maruthi's World */}
+      {/* 6. Maruti's World */}
       <section className="section section--cream">
         <div className="container">
           <SectionHeading
             eyebrow="Curated for Everyone"
-            title="Maruthi's World"
+            title="Maruti's World"
             fontVariant="agrave"
             headingColor="#588157"
             textAnimation="fold"
@@ -385,8 +386,6 @@ function Jewellery() {
           </div>
         </div>
       </section>
-
-      <JewelleryModal item={selectedPiece} onClose={() => setSelectedPiece(null)} />
     </PageTransition>
   )
 }

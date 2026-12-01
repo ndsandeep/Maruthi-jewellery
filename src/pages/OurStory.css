@@ -44,6 +44,33 @@
   text-align: right;
 }
 
+.story-facts-bar {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  padding: 1.15rem 1.35rem;
+  background-color: var(--color-cream-100);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-gold-subtle);
+}
+
+.story-fact span {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-gold-600);
+}
+
+.story-fact strong {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.96rem;
+  color: var(--color-charcoal);
+}
+
 .editorial-story__discover {
   display: inline-flex;
   align-items: center;
@@ -136,33 +163,50 @@
 /* Founder Card */
 .founder-card {
   display: grid;
-  grid-template-columns: 180px 1fr;
+  grid-template-columns: 1fr 1fr;
   gap: clamp(1.5rem, 4vw, 3rem);
   align-items: center;
-  padding: clamp(2rem, 4vw, 3.25rem);
+  padding: clamp(1.75rem, 4vw, 3rem);
   background-color: var(--color-cream-50);
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-gold-subtle);
   box-shadow: var(--shadow-soft);
 }
 
-.founder-card__monogram {
-  width: 160px;
-  height: 160px;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--color-emerald-800), var(--color-emerald-950));
-  border: 2px solid var(--color-gold-500);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2rem;
-  margin-inline: auto;
+.founder-card__photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
 }
 
-.founder-card__monogram img {
+.founder-photo {
+  margin: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-gold-subtle);
+  background-color: var(--color-white);
+}
+
+.founder-photo img {
   width: 100%;
-  height: 100%;
-  object-fit: contain;
+  aspect-ratio: 4 / 3.4;
+  object-fit: cover;
+}
+
+.founder-photo figcaption {
+  padding: 0.5rem 0.65rem;
+  font-size: 0.74rem;
+  color: var(--color-ink-muted);
+  text-align: center;
+}
+
+.artistry-real-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.artistry-real-grid figure {
+  margin: 0;
 }
 
 .founder-card__title {
@@ -422,16 +466,19 @@
 }
 
 @media (max-width: 680px) {
+  .story-facts-bar {
+    grid-template-columns: 1fr;
+  }
+
   .founder-card {
     grid-template-columns: 1fr;
     text-align: center;
     padding: 1.5rem;
   }
 
-  .founder-card__monogram {
-    width: 120px;
-    height: 120px;
-    padding: 1.4rem;
+  .founder-card__photos {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.65rem;
   }
 
   .founder-card__quote {

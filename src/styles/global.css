@@ -67,6 +67,31 @@ p {
   flex: 1;
 }
 
+/* Ensure circular icon badges always center SVGs precisely */
+.value-card__icon,
+.story-value-card__icon,
+.contact-detail__icon,
+.category-card__arrow,
+.site-footer__socials a,
+.contact-socials a,
+.jmodal-close,
+.wamodal-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+
+.value-card__icon svg,
+.story-value-card__icon svg,
+.contact-detail__icon svg,
+.category-card__arrow svg,
+.site-footer__socials a svg,
+.contact-socials a svg {
+  display: block;
+  flex-shrink: 0;
+}
+
 .container {
   width: min(var(--container-max), calc(100% - var(--container-pad) * 2));
   margin-inline: auto;

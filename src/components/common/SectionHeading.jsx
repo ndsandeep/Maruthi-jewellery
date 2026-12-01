@@ -1,5 +1,15 @@
 import SplitText from '../animations/SplitText'
 import Reveal from '../animations/Reveal'
+import {
+  SplitFlapText,
+  VariableProximityText,
+  ShinyText,
+  StrokeText,
+  CurvedLoop,
+  TrueFocus,
+  DecryptedText,
+  TextPressure,
+} from '../animations/ReactBitsText'
 import './SectionHeading.css'
 
 function SectionHeading({
@@ -13,6 +23,38 @@ function SectionHeading({
   headingColor,
   textAnimation = 'split',
 }) {
+  const titleClass = `section-heading__title font-variant--${fontVariant}`
+
+  const renderAnimatedHeading = () => {
+    switch (textAnimation) {
+      case 'split-flap':
+        return <SplitFlapText text={title} as={as} className={titleClass} />
+      case 'proximity':
+        return <VariableProximityText text={title} as={as} className={titleClass} />
+      case 'shiny':
+        return <ShinyText text={title} as={as} className={titleClass} />
+      case 'stroke':
+        return <StrokeText text={title} as={as} className={titleClass} />
+      case 'curved':
+        return <CurvedLoop text={title} className="section-heading__curved" />
+      case 'true-focus':
+        return <TrueFocus text={title} as={as} className={titleClass} />
+      case 'decrypted':
+        return <DecryptedText text={title} as={as} className={titleClass} />
+      case 'pressure':
+        return <TextPressure text={title} as={as} className={titleClass} />
+      default:
+        return (
+          <SplitText
+            text={title}
+            as={as}
+            animation={textAnimation}
+            className={titleClass}
+          />
+        )
+    }
+  }
+
   return (
     <div
       className={`section-heading section-heading--${align} ${
@@ -25,12 +67,7 @@ function SectionHeading({
         </Reveal>
       )}
       <div style={headingColor ? { color: headingColor } : undefined}>
-        <SplitText
-          text={title}
-          as={as}
-          animation={textAnimation}
-          className={`section-heading__title font-variant--${fontVariant}`}
-        />
+        {renderAnimatedHeading()}
       </div>
       <div className="gold-divider" aria-hidden="true">
         <span className="gold-divider__line" />

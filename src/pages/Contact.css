@@ -7,6 +7,8 @@
 
 .contact-info__title {
   margin-top: 0.5rem;
+  font-family: var(--font-aalto);
+  font-weight: 600;
   font-size: clamp(1.9rem, 3.4vw, 2.6rem);
   color: var(--color-charcoal);
 }
@@ -30,8 +32,8 @@
 }
 
 .contact-detail__icon {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   flex-shrink: 0;
   display: inline-flex;
@@ -41,7 +43,12 @@
   color: var(--color-gold-300);
 }
 
-.contact-detail strong {
+.contact-detail__icon svg {
+  color: var(--color-gold-300);
+  display: block;
+}
+
+.contact-detail > div strong {
   display: block;
   font-size: 0.8rem;
   text-transform: uppercase;
@@ -49,14 +56,24 @@
   color: var(--color-charcoal);
 }
 
-.contact-detail a,
-.contact-detail span {
+.contact-detail > div a,
+.contact-detail > div span,
+.contact-wa-trigger {
   display: block;
   font-size: 0.96rem;
   color: var(--color-ink-muted);
 }
 
-.contact-detail a:hover {
+.contact-wa-trigger {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+}
+
+.contact-detail a:hover,
+.contact-wa-trigger:hover {
   color: var(--color-emerald-700);
 }
 
@@ -99,6 +116,8 @@
 }
 
 .contact-form-card__title {
+  font-family: var(--font-aalto);
+  font-weight: 600;
   font-size: 1.85rem;
   color: var(--color-charcoal);
 }

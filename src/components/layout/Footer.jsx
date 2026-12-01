@@ -13,15 +13,15 @@ function Footer() {
         {/* Brand Column */}
         <div className="site-footer__brand">
           <Link to="/" className="brand-mark">
-            <img src="/logo.png" alt="Maruthi Jewellery emblem" className="brand-mark__logo" />
+            <img src="/logo.png" alt="Maruti Jewellers emblem" className="brand-mark__logo" />
             <div className="brand-mark__text">
-              <span className="brand-mark__name">MARUTHI</span>
-              <span className="brand-mark__sub">JEWELLERY</span>
+              <span className="brand-mark__name">MARUTI</span>
+              <span className="brand-mark__sub">JEWELLERS</span>
             </div>
           </Link>
           <p className="site-footer__desc">
-            A trusted destination for fine gold, diamond, platinum, and heritage bridal jewellery —
-            uniting timeless tradition with thoughtful artistry.
+            {BRAND_INFO.tagline}. A family-run showroom built on 20 years of jewellery trade
+            experience in Monda Market, Secunderabad.
           </p>
           <SocialLinks className="site-footer__socials" size={16} />
         </div>
@@ -33,6 +33,7 @@ function Footer() {
             <li><Link to="/">Home</Link></li>
             <li><Link to="/our-story">Our Story</Link></li>
             <li><Link to="/jewellery">Jewellery</Link></li>
+            <li><Link to="/reviews">Reviews</Link></li>
             <li><Link to="/contact">Contact</Link></li>
           </ul>
         </div>
@@ -72,7 +73,17 @@ function Footer() {
       <div className="site-footer__bottom">
         <div className="container site-footer__bottom-inner">
           <p>&copy; {year} {BRAND_INFO.name}. All Rights Reserved.</p>
-          <p className="site-footer__note">Crafted Jewellery Showcase • BIS Hallmarked Purity</p>
+          <p className="site-footer__note">
+            Developed by{' '}
+            <a
+              href="https://sherize.in/"
+              target="_blank"
+              rel="noreferrer"
+              className="site-footer__dev-link"
+            >
+              Sherize Solutions Private Limited
+            </a>
+          </p>
         </div>
       </div>
     </footer>

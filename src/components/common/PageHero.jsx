@@ -1,5 +1,6 @@
 import SplitText from '../animations/SplitText'
 import Reveal from '../animations/Reveal'
+import { TextPressure } from '../animations/ReactBitsText'
 import './PageHero.css'
 
 function PageHero({
@@ -18,7 +19,11 @@ function PageHero({
       </div>
 
       <div className="container page-hero__inner">
-        <SplitText text={title} as="h1" animation={textAnimation} className="page-hero__title" />
+        {textAnimation === 'pressure' ? (
+          <TextPressure text={title} as="h1" className="page-hero__title" />
+        ) : (
+          <SplitText text={title} as="h1" animation={textAnimation} className="page-hero__title" />
+        )}
         {subtitle && (
           <Reveal variant="blur" delay={0.14}>
             <p className="page-hero__subtitle">{subtitle}</p>

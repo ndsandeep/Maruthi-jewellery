@@ -15,6 +15,7 @@ import PageTransition from '../components/animations/PageTransition'
 import PageHero from '../components/common/PageHero'
 import Reveal from '../components/animations/Reveal'
 import Button from '../components/common/Button'
+import WhatsAppModal from '../components/common/WhatsAppModal'
 import { BRAND_INFO } from '../data/story'
 import './Contact.css'
 
@@ -36,6 +37,7 @@ function Contact() {
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState({ type: 'idle', text: '' })
   const [submitting, setSubmitting] = useState(false)
+  const [waOpen, setWaOpen] = useState(false)
 
   const validate = () => {
     const next = {}
@@ -160,13 +162,13 @@ function Contact() {
                   </span>
                   <div>
                     <strong>WhatsApp</strong>
-                    <a
-                      href={`https://wa.me/${BRAND_INFO.whatsapp}`}
-                      target="_blank"
-                      rel="noreferrer"
+                    <button
+                      type="button"
+                      onClick={() => setWaOpen(true)}
+                      className="contact-wa-trigger"
                     >
                       {BRAND_INFO.whatsappDisplay}
-                    </a>
+                    </button>
                     <span className="contact-detail__sub">Direct jewellery enquiries</span>
                   </div>
                 </div>
@@ -186,7 +188,7 @@ function Contact() {
                     <MapPin size={18} />
                   </span>
                   <div>
-                    <strong>Showroom Address (Placeholder)</strong>
+                    <strong>Showroom Address</strong>
                     <span>{BRAND_INFO.address}</span>
                   </div>
                 </div>
@@ -302,7 +304,7 @@ function Contact() {
           <div className="container">
             <div className="map-card">
               <iframe
-                title="Maruthi Jewellery Showroom Location"
+                title="Maruti Jewellery Showroom Location"
                 src={`https://www.google.com/maps?q=${encodeURIComponent(BRAND_INFO.address)}&output=embed`}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -323,6 +325,7 @@ function Contact() {
           </div>
         </section>
       )}
+      <WhatsAppModal isOpen={waOpen} onClose={() => setWaOpen(false)} />
     </PageTransition>
   )
 }

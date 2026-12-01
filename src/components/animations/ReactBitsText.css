@@ -1,0 +1,176 @@
+/* TypeText */
+.rb-type-cursor {
+  display: inline-block;
+  margin-left: 2px;
+  color: #ffd166;
+  animation: rbBlink 0.9s steps(1) infinite;
+}
+
+@keyframes rbBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* SplitFlapText */
+.rb-split-flap {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  perspective: 700px;
+}
+
+.rb-split-flap__char {
+  display: inline-block;
+  transform-origin: center center;
+}
+
+/* VariableProximity */
+.rb-proximity {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  cursor: default;
+}
+
+.rb-proximity__char {
+  display: inline-block;
+  transition: transform 0.14s ease, font-weight 0.14s ease;
+}
+
+/* ShinyText */
+.rb-shiny-text {
+  background: linear-gradient(
+    110deg,
+    #250902 25%,
+    #d6b461 45%,
+    #ffd166 50%,
+    #d6b461 55%,
+    #250902 75%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: rbShineSweep 4.2s linear infinite;
+}
+
+@keyframes rbShineSweep {
+  0% { background-position: 120% 0; }
+  100% { background-position: -120% 0; }
+}
+
+/* StrokeText */
+.rb-stroke-text {
+  color: transparent;
+  -webkit-text-stroke: 1.5px #bc4749;
+  transition: color 0.35s ease;
+}
+
+.rb-stroke-text:hover {
+  color: #bc4749;
+}
+
+/* TextPressure */
+.rb-pressure-text {
+  transition: letter-spacing 0.35s ease, transform 0.35s ease;
+  cursor: default;
+}
+
+/* CurvedLoop (40% larger curved heading) */
+.rb-curved-loop {
+  width: min(860px, 100%);
+  margin-inline: auto;
+  overflow: visible;
+}
+
+.rb-curved-loop__svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.rb-curved-loop__text {
+  font-family: var(--font-nohemi);
+  font-size: 48px;
+  font-weight: 700;
+  fill: #14213d;
+  letter-spacing: 0.04em;
+}
+
+/* TrueFocus */
+.rb-true-focus {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35em;
+}
+
+.rb-true-focus__word {
+  position: relative;
+  padding: 0.05em 0.18em;
+  border-radius: 6px;
+  filter: blur(1.4px);
+  opacity: 0.68;
+  transition: filter 0.35s ease, opacity 0.35s ease, box-shadow 0.35s ease;
+}
+
+.rb-true-focus__word--active {
+  filter: blur(0px);
+  opacity: 1;
+  box-shadow: 0 0 0 1.5px rgba(188, 71, 73, 0.55);
+}
+
+/* DecryptedText */
+.rb-decrypted-text {
+  font-variant-numeric: tabular-nums;
+}
+
+/* SpecularButton */
+.rb-specular-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.52rem 1.15rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 209, 102, 0.75);
+  background: linear-gradient(135deg, #ffd166 0%, #d6b461 50%, #f7ebca 100%);
+  color: #0a3326;
+  font-family: var(--font-editorial-sans);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(255, 209, 102, 0.28);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.rb-specular-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(255, 209, 102, 0.44);
+}
+
+.rb-specular-btn__sheen {
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+  transform: translateX(-140%) skewX(-20deg);
+  animation: rbSpecularSweep 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes rbSpecularSweep {
+  0% { transform: translateX(-140%) skewX(-20deg); }
+  55%, 100% { transform: translateX(240%) skewX(-20deg); }
+}
+
+.rb-specular-btn__label {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}

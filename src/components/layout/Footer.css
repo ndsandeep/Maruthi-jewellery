@@ -112,8 +112,18 @@
 }
 
 .site-footer__note {
-  color: var(--color-gold-400);
-  opacity: 0.85;
+  color: var(--color-text-light-muted);
+}
+
+.site-footer__dev-link {
+  color: var(--color-gold-300);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.25s ease;
+}
+
+.site-footer__dev-link:hover {
+  color: #ffd166;
 }
 
 @media (max-width: 960px) {

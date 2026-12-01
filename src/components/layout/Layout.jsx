@@ -5,11 +5,11 @@ import Footer from './Footer'
 import WhatsAppFloat from '../common/WhatsAppFloat'
 
 function Layout({ children }) {
-  const { pathname } = useLocation()
+  const { pathname, search } = useLocation()
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' })
-  }, [pathname])
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+  }, [pathname, search])
 
   return (
     <div className="app-shell">

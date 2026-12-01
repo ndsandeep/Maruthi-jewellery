@@ -54,7 +54,9 @@
 }
 
 .page-hero--story .page-hero__title {
-  font-family: var(--font-aalto);
+  font-family: var(--font-flaviotte);
+  font-size: clamp(2.8rem, 5.4vw, 4.4rem);
+  font-style: italic;
   color: var(--color-gold-200);
 }
 
@@ -62,7 +64,7 @@
   color: var(--color-text-light);
 }
 
-/* Jewellery Hero (Lower image opacity + larger typography) */
+/* Jewellery Hero (Lower image opacity + larger NOHEMI typography) */
 .page-hero--jewellery .page-hero__img {
   object-position: right center;
   opacity: 0.28;
@@ -70,7 +72,7 @@
 
 .page-hero--jewellery .page-hero__title {
   font-family: var(--font-nohemi);
-  font-size: clamp(3.6rem, 7.4vw, 5.8rem);
+  font-size: clamp(3.6rem, 7.2vw, 5.8rem);
 }
 
 .page-hero--jewellery .page-hero__subtitle {
@@ -78,7 +80,18 @@
   max-width: 700px;
 }
 
-/* Contact Hero */
+/* Reviews Hero (Agrave Pro typography) */
+.page-hero--reviews .page-hero__img {
+  object-position: center 45%;
+  opacity: 0.65;
+}
+
+.page-hero--reviews .page-hero__title {
+  font-family: var(--font-agrave);
+  font-size: clamp(2.9rem, 5.8vw, 4.6rem);
+}
+
+/* Contact Hero (Milky Walky typography) */
 .page-hero--contact .page-hero__img {
   object-position: center 45%;
   opacity: 0.78;
@@ -86,6 +99,7 @@
 
 .page-hero--contact .page-hero__title {
   font-family: var(--font-milky);
+  font-size: clamp(2.7rem, 5.2vw, 4.2rem);
 }
 
 .page-hero__inner {
@@ -119,7 +133,7 @@
 
 @media (max-width: 580px) {
   .page-hero {
-    padding-top: 6.25rem;
+    padding-top: 7.5rem;
     padding-bottom: 2.5rem;
   }
 

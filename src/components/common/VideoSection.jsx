@@ -12,7 +12,7 @@ function VideoSection({
   description,
   videoSrc,
   fallbackImage,
-  imageAlt = 'Maruthi Jewellery craftsmanship',
+  imageAlt = 'Maruti Jewellery craftsmanship',
   ctaLabel,
   ctaTo,
 }) {

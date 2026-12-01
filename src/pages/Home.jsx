@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import {
   Gem,
   ArrowRight,
@@ -13,17 +13,17 @@ import {
 import PageTransition from '../components/animations/PageTransition'
 import SplitText from '../components/animations/SplitText'
 import Reveal from '../components/animations/Reveal'
+import { TypeText } from '../components/animations/ReactBitsText'
 import SectionHeading from '../components/common/SectionHeading'
 import Button from '../components/common/Button'
 import JewelleryCard from '../components/common/JewelleryCard'
-import JewelleryModal from '../components/common/JewelleryModal'
 import VideoSection from '../components/common/VideoSection'
 import {
   HOME_COLLECTION_CARDS,
-  JEWELLERY_ITEMS,
   JEWELLERY_WORLD_CARDS,
   MOOD_COLLECTIONS,
 } from '../data/collections'
+import { getStoreItems } from '../utils/adminStore'
 import { BRAND_INFO, BRAND_VALUES } from '../data/story'
 import './Home.css'
 
@@ -34,22 +34,70 @@ const VALUE_ICONS = {
   care: HeartHandshake,
 }
 
-function Home() {
-  const [selectedPiece, setSelectedPiece] = useState(null)
+const HERO_SLIDES = [
+  {
+    src: '/images/hero-model.jpg',
+    alt: 'Woman wearing 22K temple gold necklace and jhumka earrings',
+  },
+  {
+    src: '/images/mood-women.jpg',
+    alt: 'Woman wearing delicate gold pendant and drop earrings',
+  },
+  {
+    src: '/images/bridal-set.jpg',
+    alt: 'Traditional South Indian gold and Kemp bridal necklace set',
+  },
+  {
+    src: '/images/necklace-royal.jpg',
+    alt: 'Handcrafted 22K gold royal temple necklace',
+  },
+  {
+    src: '/images/ring-diamond.jpg',
+    alt: 'Floral solitaire diamond ring in 18K gold',
+  },
+  {
+    src: '/images/earrings-jhumka.jpg',
+    alt: 'Traditional 22K gold emerald drop jhumkas',
+  },
+  {
+    src: '/images/platinum-jewellery.jpg',
+    alt: 'Contemporary 950 platinum and diamond collar ensemble',
+  },
+]
 
-  const trendingItems = JEWELLERY_ITEMS.filter((item) => item.tags.includes('trending')).slice(0, 8)
-  const signatureItems = JEWELLERY_ITEMS.filter((item) => item.tags.includes('bridal') || item.tags.includes('temple')).slice(0, 3)
+function Home() {
+  const [heroIdx, setHeroIdx] = useState(0)
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setHeroIdx((prev) => (prev + 1) % HERO_SLIDES.length)
+    }, 1500)
+    return () => clearInterval(timer)
+  }, [])
+
+  const allItems = getStoreItems()
+  const trendingItems = allItems.filter((item) => item.tags?.includes('trending')).slice(0, 8)
+  const signatureItems = allItems
+    .filter((item) => item.tags?.includes('bridal') || item.tags?.includes('temple') || item.tags?.includes('diamond'))
+    .slice(0, 6)
 
   return (
     <PageTransition>
-      {/* 1. Full-Screen Hero */}
+      {/* 1. Full-Screen Auto-Sliding Hero (1.5s interval) */}
       <section className="hero">
         <div className="hero__media-wrap" aria-hidden="true">
-          <img
-            src="/images/hero-model.jpg"
-            alt=""
-            className="hero__bg-img"
-          />
+          <AnimatePresence mode="sync">
+            <motion.img
+              key={HERO_SLIDES[heroIdx].src}
+              src={HERO_SLIDES[heroIdx].src}
+              alt={HERO_SLIDES[heroIdx].alt}
+              className="hero__bg-img"
+              initial={{ opacity: 0, scale: 1.03 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.6, ease: 'easeInOut' }}
+            />
+          </AnimatePresence>
           <div className="hero__scrim" />
         </div>
 
@@ -61,15 +109,15 @@ function Home() {
             <SplitText
               text="Crafted Jewellery for Every Occasion"
               as="h1"
+              animation="split"
               className="hero__title"
               delay={0.08}
             />
-            <Reveal variant="blur" delay={0.2}>
-              <p className="hero__subtitle">
-                Discover a curated showcase of hallmarked gold, natural diamond, platinum, and
-                heritage bridal jewellery at Maruthi Jewellery.
-              </p>
-            </Reveal>
+            <TypeText
+              text="Discover a curated showcase of hallmarked gold, natural diamond, platinum, and heritage bridal jewellery at Maruti Jewellery."
+              className="hero__subtitle"
+              speed={16}
+            />
             <Reveal variant="up" delay={0.3}>
               <div className="hero__actions">
                 <Button to="/jewellery" variant="gold" size="lg">
@@ -88,7 +136,7 @@ function Home() {
       <section className="section section--white">
         <div className="container brand-intro">
           <SectionHeading
-            eyebrow="Welcome to Maruthi Jewellery"
+            eyebrow="Welcome to Maruti Jewellery"
             title="Where Tradition Meets Quiet Luxury"
             fontVariant="agrave"
             headingColor="#250902"
@@ -98,14 +146,14 @@ function Home() {
         </div>
       </section>
 
-      {/* 3. Maruthi Jewellery World – Find the Perfect Present */}
+      {/* 3. Maruti Jewellery World – Find the Perfect Present */}
       <section className="section section--fluted">
         <div className="container">
           <div className="world-header">
             <Reveal variant="blur">
               <span className="eyebrow">
                 <Sparkles size={13} aria-hidden="true" />
-                Maruthi Jewellery World
+                Maruti Jewellery World
               </span>
             </Reveal>
             <SplitText
@@ -130,7 +178,7 @@ function Home() {
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ delay: idx * 0.07, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
               >
-                <Link to={`/jewellery?category=${card.filter}`} className="world-card">
+                <Link to={`/jewellery/${card.productSlug || 'royal-temple-haram'}`} className="world-card">
                   <div className="world-card__media">
                     <img src={card.image} alt={card.title} loading="lazy" />
                   </div>
@@ -153,7 +201,7 @@ function Home() {
             title="Our Collections"
             fontVariant="galgo"
             headingColor="#14213d"
-            textAnimation="split"
+            textAnimation="split-flap"
             subtitle="Explore signature categories crafted in hallmarked 22K gold, 18K diamond settings, and 950 platinum."
           />
 
@@ -166,7 +214,7 @@ function Home() {
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ delay: idx * 0.05, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
               >
-                <Link to={`/jewellery?category=${cat.filter}`} className="category-card">
+                <Link to={`/jewellery/${cat.productSlug || 'royal-temple-haram'}`} className="category-card">
                   <div className="category-card__media">
                     <img src={cat.image} alt={cat.title} loading="lazy" />
                   </div>
@@ -194,7 +242,7 @@ function Home() {
             title="Trending Now"
             fontVariant="nohemi"
             headingColor="#335c67"
-            textAnimation="flip"
+            textAnimation="proximity"
             subtitle="Selected pieces admired for their intricate detailing, balanced proportions, and enduring appeal."
           />
 
@@ -204,7 +252,6 @@ function Home() {
                 key={item.id}
                 item={item}
                 index={idx}
-                onExplore={setSelectedPiece}
               />
             ))}
           </div>
@@ -239,7 +286,7 @@ function Home() {
                 transition={{ delay: idx * 0.06, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
               >
                 <Link
-                  to={`/jewellery?category=${mood.filter}`}
+                  to={`/jewellery/${mood.productSlug || 'royal-temple-haram'}`}
                   className="mood-card"
                   style={{ '--mood-accent': mood.accent }}
                 >
@@ -280,7 +327,7 @@ function Home() {
             <div className="story-intro__image">
               <img
                 src="/images/showroom-display.jpg"
-                alt="Ornate gold necklace displayed inside Maruthi Jewellery showroom"
+                alt="Ornate gold necklace displayed inside Maruti Jewellery showroom"
                 loading="lazy"
               />
             </div>
@@ -294,7 +341,7 @@ function Home() {
               fontVariant="aalto"
               headingColor="#14213d"
               textAnimation="fold"
-              subtitle="Rooted in respect for authentic Indian karigari and transparent purity, Maruthi Jewellery brings families together around pieces meant to be treasured across generations."
+              subtitle="Rooted in respect for authentic Indian karigari and transparent purity, Maruti Jewellery brings families together around pieces meant to be treasured across generations."
             />
             <Reveal variant="up" delay={0.16}>
               <Button to="/our-story" variant="emerald">
@@ -323,7 +370,6 @@ function Home() {
                 key={item.id}
                 item={item}
                 index={idx}
-                onExplore={setSelectedPiece}
               />
             ))}
           </div>
@@ -335,7 +381,7 @@ function Home() {
         <div className="container">
           <SectionHeading
             eyebrow="Our Promise"
-            title="Why Choose Maruthi Jewellery?"
+            title="Why Choose Maruti Jewellery?"
             fontVariant="humane"
             headingColor="#00afb9"
             textAnimation="blur"
@@ -368,7 +414,7 @@ function Home() {
               <div className="showroom-cta__media">
                 <img
                   src="/images/showroom-display.jpg"
-                  alt="Maruthi Jewellery showroom display"
+                  alt="Maruti Jewellery showroom display"
                   loading="lazy"
                 />
               </div>
@@ -396,8 +442,6 @@ function Home() {
           </Reveal>
         </div>
       </section>
-
-      <JewelleryModal item={selectedPiece} onClose={() => setSelectedPiece(null)} />
     </PageTransition>
   )
 }

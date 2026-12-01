@@ -10,10 +10,10 @@ const navigation = [
 function Navbar({ currentPath }) {
   return (
     <header className="site-header">
-      <a className="brand" href="/" aria-label="Maruthi Jewellery home">
+      <a className="brand" href="/" aria-label="Maruti Jewellery home">
         <img className="brand__logo" src="/logo.png" alt="" aria-hidden="true" />
         <span className="brand__wordmark">
-          <span className="brand__name">MARUTHI</span>
+          <span className="brand__name">MARUTI</span>
           <span className="brand__descriptor"> JEWELLERY</span>
         </span>
       </a>

@@ -1,15 +1,21 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowRight, Images } from 'lucide-react'
 import './JewelleryCard.css'
 
-function JewelleryCard({ item, index = 0, onExplore }) {
+function JewelleryCard({ item, index = 0 }) {
+  const navigate = useNavigate()
   const gallery = item.images && item.images.length > 0 ? item.images : [item.image]
   const [activeImgIdx, setActiveImgIdx] = useState(0)
 
   const handleThumbClick = (e, idx) => {
     e.stopPropagation()
     setActiveImgIdx(idx)
+  }
+
+  const handleOpenProduct = () => {
+    navigate(`/jewellery/${item.id}`)
   }
 
   return (
@@ -28,7 +34,7 @@ function JewelleryCard({ item, index = 0, onExplore }) {
         <button
           type="button"
           className="jewellery-card__media-btn"
-          onClick={() => onExplore?.(item)}
+          onClick={handleOpenProduct}
           aria-label={`Explore ${item.title}`}
         >
           <img src={gallery[activeImgIdx]} alt={item.title} loading="lazy" />
@@ -64,7 +70,7 @@ function JewelleryCard({ item, index = 0, onExplore }) {
       <button
         type="button"
         className="jewellery-card__body"
-        onClick={() => onExplore?.(item)}
+        onClick={handleOpenProduct}
         aria-label={`View details for ${item.title}`}
       >
         <div className="jewellery-card__info">

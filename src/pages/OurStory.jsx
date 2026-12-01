@@ -5,7 +5,7 @@ import PageHero from '../components/common/PageHero'
 import SectionHeading from '../components/common/SectionHeading'
 import Reveal from '../components/animations/Reveal'
 import Button from '../components/common/Button'
-import { STORY_CONTENT, BRAND_VALUES } from '../data/story'
+import { STORY_CONTENT, BRAND_VALUES, BRAND_INFO } from '../data/story'
 import './OurStory.css'
 
 const VALUE_ICONS = {
@@ -21,12 +21,13 @@ function OurStory() {
       {/* 1. Hero Section */}
       <PageHero
         title="Our Story"
-        subtitle="A legacy of trust, purity, and timeless elegance crafted for every generation."
+        subtitle="Built on 20 years of experience. Growing through trust in Monda Market, Secunderabad."
         image="/images/craftsmanship-atelier.jpg"
         variant="story"
+        textAnimation="split"
       />
 
-      {/* 1B. Editorial Opening Statement (Matching Reference Typography & Layout) */}
+      {/* 1B. Editorial Opening Statement */}
       <section className="section section--white editorial-story">
         <div className="container">
           <div className="editorial-story__label">
@@ -36,20 +37,27 @@ function OurStory() {
 
           <div className="editorial-story__grid">
             <Reveal variant="blur">
-              <h2 className="editorial-story__headline">
-                Built on honest purity and patient artistry, Maruthi Jewellery honours generations
-                of celebration with designs made to endure.
-              </h2>
+              <h2 className="editorial-story__headline">{STORY_CONTENT.editorial.headline}</h2>
             </Reveal>
 
             <Reveal variant="blur" delay={0.12}>
-              <p className="editorial-story__copy">
-                [Placeholder: Introduce Maruthi Jewellery’s authentic heritage, founding year, and
-                showroom journey here. From traditional temple craftsmanship and bridal Kemp
-                ensembles to certified diamond and 950 platinum silhouettes, every creation is
-                shaped to become a cherished part of your family’s milestones.]
-              </p>
+              <p className="editorial-story__copy">{STORY_CONTENT.editorial.copy}</p>
             </Reveal>
+          </div>
+
+          <div className="story-facts-bar">
+            <div className="story-fact">
+              <span>Established</span>
+              <strong>{BRAND_INFO.established}</strong>
+            </div>
+            <div className="story-fact">
+              <span>Founder&apos;s Experience</span>
+              <strong>{BRAND_INFO.experience}</strong>
+            </div>
+            <div className="story-fact">
+              <span>Location</span>
+              <strong>{BRAND_INFO.shortAddress}</strong>
+            </div>
           </div>
 
           <a href="#beginning" className="editorial-story__discover">
@@ -59,14 +67,14 @@ function OurStory() {
         </div>
       </section>
 
-      {/* 2. Our Beginning & Brand History */}
+      {/* 2. Our Beginning & Real Showroom Photo */}
       <section id="beginning" className="section section--ivory">
         <div className="container story-beginning">
           <Reveal variant="scale">
             <div className="story-beginning__media">
               <img
-                src="/images/showroom-display.jpg"
-                alt="Maruthi Jewellery showroom heritage display"
+                src="/images/real/showroom-front.jpg"
+                alt="Maruti Jewellers showroom in Monda Market, Secunderabad"
                 loading="lazy"
               />
             </div>
@@ -79,7 +87,7 @@ function OurStory() {
               align="left"
               fontVariant="agrave"
               headingColor="#250902"
-              textAnimation="blur"
+              textAnimation="shiny"
             />
             <div className="story-beginning__paragraphs">
               {STORY_CONTENT.beginning.paragraphs.map((para, idx) => (
@@ -92,29 +100,45 @@ function OurStory() {
             <div className="story-pillars">
               <div className="story-pillar">
                 <ShieldCheck size={20} aria-hidden="true" />
-                <span>Purity Assured</span>
+                <span>20 Yrs Experience</span>
               </div>
               <div className="story-pillar">
                 <Sparkles size={20} aria-hidden="true" />
-                <span>Skilled Craftsmanship</span>
+                <span>BIS Hallmarked</span>
               </div>
               <div className="story-pillar">
                 <HeartHandshake size={20} aria-hidden="true" />
-                <span>Customer Trust</span>
+                <span>Family Care</span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. Founder Introduction (Editable Placeholder) */}
+      {/* 3. Founders & Real Family Moments */}
       <section className="section section--cream">
         <div className="container">
           <Reveal variant="up">
             <div className="founder-card">
-              <div className="founder-card__monogram" aria-hidden="true">
-                <img src="/logo.png" alt="" />
+              <div className="founder-card__photos">
+                <figure className="founder-photo">
+                  <img
+                    src="/images/real/founders-store.jpg"
+                    alt="The founders at Maruti Jewellers"
+                    loading="lazy"
+                  />
+                  <figcaption>The founders at Maruti Jewellers</figcaption>
+                </figure>
+                <figure className="founder-photo">
+                  <img
+                    src="/images/real/founders-family.jpg"
+                    alt="A family photograph connected with Maruti Jewellers"
+                    loading="lazy"
+                  />
+                  <figcaption>Family dedication &amp; partnership</figcaption>
+                </figure>
               </div>
+
               <div className="founder-card__body">
                 <span className="eyebrow">{STORY_CONTENT.founder.eyebrow}</span>
                 <h2 className="founder-card__title">{STORY_CONTENT.founder.title}</h2>
@@ -139,8 +163,8 @@ function OurStory() {
             title="Our Journey"
             fontVariant="galgo"
             headingColor="#bc4749"
-            textAnimation="fold"
-            subtitle="From a vision of honest purity to a cherished destination for fine jewellery."
+            textAnimation="stroke"
+            subtitle="From a humble ₹300 salary in a jewellery shop to a trusted family showroom."
           />
 
           <div className="timeline">
@@ -165,16 +189,16 @@ function OurStory() {
         </div>
       </section>
 
-      {/* 5. Jewellery Traditions & Styles */}
+      {/* 5. Collections in Our Showroom (Gold Ornaments, Silver Articles, Daily Wear) */}
       <section className="section section--cream">
         <div className="container">
           <SectionHeading
-            eyebrow="Artistic Heritage"
-            title="Jewellery Traditions & Styles"
+            eyebrow="02 | Jewellery & Collections"
+            title="Gold, Silver & Daily Wear"
             fontVariant="milky"
             headingColor="#335c67"
             textAnimation="flip"
-            subtitle="Celebrating diverse regional artistry alongside contemporary fine jewellery forms."
+            subtitle="Arranged clearly in our showroom display cabinets so you can compare styles comfortably."
           />
 
           <div className="traditions-grid">
@@ -191,28 +215,39 @@ function OurStory() {
         </div>
       </section>
 
-      {/* 6. Craftsmanship & Artistry Feature Band */}
+      {/* 6. Showroom Display Showcase */}
       <section className="section section--champagne">
         <div className="container artistry-band">
-          <Reveal variant="scale">
-            <div className="artistry-band__media">
-              <img
-                src="/images/craftsmanship-atelier.jpg"
-                alt="Master artisan hand-finishing 22K gold jewellery"
-                loading="lazy"
-              />
-            </div>
-          </Reveal>
+          <div className="artistry-real-grid">
+            <Reveal variant="scale">
+              <figure className="artistry-band__media">
+                <img
+                  src="/images/real/gold-display.jpg"
+                  alt="Gold ornaments arranged for viewing at Maruti Jewellers"
+                  loading="lazy"
+                />
+              </figure>
+            </Reveal>
+            <Reveal variant="scale" delay={0.1}>
+              <figure className="artistry-band__media">
+                <img
+                  src="/images/real/silver-display.jpg"
+                  alt="Silver articles and framed display pieces at Maruti Jewellers"
+                  loading="lazy"
+                />
+              </figure>
+            </Reveal>
+          </div>
 
           <div className="artistry-band__content">
             <SectionHeading
-              eyebrow="Artistry"
-              title="Where Tradition Meets Art"
+              eyebrow="04 | Trust & Clarity"
+              title="Honest & Responsible Buying"
               align="left"
               fontVariant="junicode"
               headingColor="#14213d"
               textAnimation="split"
-              subtitle="Our jewellery is a blend of time-honoured techniques and modern design sensibilities. Every piece is crafted by skilled artisans, ensuring unmatched detailing, durability, and beauty."
+              subtitle="Customers can freely check purity information, hallmarking, weight, price calculation, and billing details before making any choice."
             />
             <Reveal variant="up" delay={0.18}>
               <Button to="/jewellery" variant="emerald">
@@ -228,7 +263,7 @@ function OurStory() {
         <div className="container">
           <SectionHeading
             eyebrow="What Guides Us"
-            title="Our Core Values"
+            title="The Values That Guide Us"
             fontVariant="humane"
             headingColor="#588157"
             textAnimation="blur"
