@@ -40,14 +40,11 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  animation: cardZoomBreath 7s ease-in-out infinite;
-  transition: transform 0.48s var(--ease-luxury);
+  transition: transform 0.55s var(--ease-luxury);
 }
 
-.jewellery-card:hover .jewellery-card__media-btn img,
-.jewellery-card:active .jewellery-card__media-btn img {
-  animation-play-state: paused;
-  transform: scale(1.16);
+.jewellery-card:hover .jewellery-card__media-btn img {
+  transform: scale(1.1);
 }
 
 .jewellery-card__tag {

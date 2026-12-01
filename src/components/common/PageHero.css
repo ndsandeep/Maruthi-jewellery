@@ -133,8 +133,8 @@
 
 @media (max-width: 580px) {
   .page-hero {
-    padding-top: 6rem;
-    padding-bottom: 2.25rem;
+    padding-top: 6.25rem;
+    padding-bottom: 2.5rem;
   }
 
   .page-hero__title,

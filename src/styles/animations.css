@@ -17,7 +17,7 @@
   }
 }
 
-@keyframes cardZoomBreath {
+@keyframes cardZoomPulse {
   0%,
   100% {
     transform: scale(1);
@@ -25,6 +25,35 @@
   50% {
     transform: scale(1.06);
   }
+}
+
+/* Automatic + hover zoom-in/zoom-out for all card images */
+.jewellery-card__media-btn img,
+.world-card__media img,
+.category-card__media img,
+.mood-card__media img,
+.specials-panel img,
+.match-tile__media img,
+.trending-editorial-item__media img,
+.jworld-tile__media img,
+.review-card__photo img,
+.moment-tile__media img {
+  animation: cardZoomPulse 7s ease-in-out infinite;
+  transition: transform 0.55s var(--ease-luxury);
+}
+
+.jewellery-card:hover .jewellery-card__media-btn img,
+.world-card:hover .world-card__media img,
+.category-card:hover .category-card__media img,
+.mood-card:hover .mood-card__media img,
+.specials-panel:hover img,
+.match-tile:hover .match-tile__media img,
+.trending-editorial-item:hover .trending-editorial-item__media img,
+.jworld-tile:hover .jworld-tile__media img,
+.review-card:hover .review-card__photo img,
+.moment-tile:hover .moment-tile__media img {
+  animation: none;
+  transform: scale(1.14);
 }
 
 .gold-shimmer {
