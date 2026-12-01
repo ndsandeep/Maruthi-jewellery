@@ -17,6 +17,7 @@ import { TypeText } from '../components/animations/ReactBitsText'
 import SectionHeading from '../components/common/SectionHeading'
 import Button from '../components/common/Button'
 import JewelleryCard from '../components/common/JewelleryCard'
+import Carousel from '../components/common/Carousel'
 import VideoSection from '../components/common/VideoSection'
 import {
   HOME_COLLECTION_CARDS,
@@ -76,7 +77,7 @@ function Home() {
   }, [])
 
   const allItems = getStoreItems()
-  const trendingItems = allItems.filter((item) => item.tags?.includes('trending')).slice(0, 8)
+  const trendingItems = allItems.filter((item) => item.tags?.includes('trending')).slice(0, 12)
   const signatureItems = allItems
     .filter((item) => item.tags?.includes('bridal') || item.tags?.includes('temple') || item.tags?.includes('diamond'))
     .slice(0, 6)
@@ -246,15 +247,31 @@ function Home() {
             subtitle="Selected pieces admired for their intricate detailing, balanced proportions, and enduring appeal."
           />
 
-          <div className="showcase-grid-4">
-            {trendingItems.map((item, idx) => (
-              <JewelleryCard
-                key={item.id}
-                item={item}
-                index={idx}
-              />
-            ))}
+          <div className="carousel-row-band carousel-row-band--row1">
+            <Carousel ariaLabel="Trending Now row 1" itemWidth="275px">
+              {trendingItems.slice(0, 6).map((item, idx) => (
+                <JewelleryCard
+                  key={item.id}
+                  item={item}
+                  index={idx}
+                />
+              ))}
+            </Carousel>
           </div>
+
+          {trendingItems.length > 6 && (
+            <div className="carousel-row-band carousel-row-band--row2">
+              <Carousel ariaLabel="Trending Now row 2" itemWidth="275px">
+                {trendingItems.slice(6, 12).map((item, idx) => (
+                  <JewelleryCard
+                    key={item.id}
+                    item={item}
+                    index={idx}
+                  />
+                ))}
+              </Carousel>
+            </div>
+          )}
 
           <div className="section-cta-center">
             <Button to="/jewellery" variant="emerald">
@@ -364,7 +381,7 @@ function Home() {
             subtitle="Heirloom-grade bridal ensembles and temple harams curated for landmark celebrations."
           />
 
-          <div className="showcase-grid-3">
+          <Carousel ariaLabel="Signature Collections carousel" itemWidth="310px">
             {signatureItems.map((item, idx) => (
               <JewelleryCard
                 key={item.id}
@@ -372,7 +389,7 @@ function Home() {
                 index={idx}
               />
             ))}
-          </div>
+          </Carousel>
         </div>
       </section>
 

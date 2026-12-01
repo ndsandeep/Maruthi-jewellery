@@ -6,6 +6,7 @@ import PageTransition from '../components/animations/PageTransition'
 import PageHero from '../components/common/PageHero'
 import SectionHeading from '../components/common/SectionHeading'
 import JewelleryCard from '../components/common/JewelleryCard'
+import Carousel from '../components/common/Carousel'
 import Reveal from '../components/animations/Reveal'
 import Button from '../components/common/Button'
 import {
@@ -144,18 +145,44 @@ function Jewellery() {
 
           <motion.div
             key={`${activeCategory}-${normalizedQuery}`}
-            className="jewellery-grid"
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
           >
-            {filteredItems.map((item, idx) => (
-              <JewelleryCard
-                key={item.id}
-                item={item}
-                index={idx}
-              />
-            ))}
+            {filteredItems.length > 0 && (
+              <>
+                <div className="carousel-row-band carousel-row-band--row1">
+                  <Carousel ariaLabel="Jewellery collection row 1" itemWidth="285px">
+                    {(filteredItems.length >= 6
+                      ? filteredItems.slice(0, Math.ceil(filteredItems.length / 2))
+                      : filteredItems
+                    ).map((item, idx) => (
+                      <JewelleryCard
+                        key={item.id}
+                        item={item}
+                        index={idx}
+                      />
+                    ))}
+                  </Carousel>
+                </div>
+
+                {filteredItems.length >= 6 && (
+                  <div className="carousel-row-band carousel-row-band--row2">
+                    <Carousel ariaLabel="Jewellery collection row 2" itemWidth="285px">
+                      {filteredItems
+                        .slice(Math.ceil(filteredItems.length / 2))
+                        .map((item, idx) => (
+                          <JewelleryCard
+                            key={item.id}
+                            item={item}
+                            index={idx}
+                          />
+                        ))}
+                    </Carousel>
+                  </div>
+                )}
+              </>
+            )}
           </motion.div>
 
           {filteredItems.length === 0 && (

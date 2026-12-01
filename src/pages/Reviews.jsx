@@ -4,6 +4,7 @@ import { Star, Quote, CheckCircle2 } from 'lucide-react'
 import PageTransition from '../components/animations/PageTransition'
 import PageHero from '../components/common/PageHero'
 import SectionHeading from '../components/common/SectionHeading'
+import Carousel from '../components/common/Carousel'
 import Reveal from '../components/animations/Reveal'
 import { REAL_SHOWROOM_MOMENTS } from '../data/reviews'
 import { getStoreReviews, saveStoreReviews } from '../utils/adminStore'
@@ -94,7 +95,7 @@ function Reviews() {
             textAnimation="true-focus"
           />
 
-          <div className="reviews-grid">
+          <Carousel ariaLabel="Customer reviews carousel" itemWidth="310px">
             {reviews.map((rev, idx) => (
               <motion.article
                 key={rev.id}
@@ -141,7 +142,7 @@ function Reviews() {
                 </div>
               </motion.article>
             ))}
-          </div>
+          </Carousel>
         </div>
       </section>
 
