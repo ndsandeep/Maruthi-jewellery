@@ -95,7 +95,7 @@ export const STORY_CONTENT = {
       era: 'Looking Ahead',
       title: 'Growing Through Trust',
       description:
-        'Continuing to serve families with honesty, BIS hallmarking clarity, and steady, respectful relationships.',
+        'Continuing to serve families with honesty, purity clarity, and steady, respectful relationships.',
     },
   ],
   traditions: [

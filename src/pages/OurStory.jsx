@@ -3,6 +3,7 @@ import { ShieldCheck, Sparkles, HeartHandshake, Compass, Gem, Award, Crown } fro
 import PageTransition from '../components/animations/PageTransition'
 import PageHero from '../components/common/PageHero'
 import SectionHeading from '../components/common/SectionHeading'
+import { SplitFlapText } from '../components/animations/ReactBitsText'
 import Reveal from '../components/animations/Reveal'
 import Button from '../components/common/Button'
 import { STORY_CONTENT, BRAND_VALUES, BRAND_INFO } from '../data/story'
@@ -104,7 +105,7 @@ function OurStory() {
               </div>
               <div className="story-pillar">
                 <Sparkles size={20} aria-hidden="true" />
-                <span>BIS Hallmarked</span>
+                <span>Trusted Purity</span>
               </div>
               <div className="story-pillar">
                 <HeartHandshake size={20} aria-hidden="true" />
@@ -123,24 +124,20 @@ function OurStory() {
               <div className="founder-card__photos">
                 <figure className="founder-photo">
                   <img
-                    src="/images/real/founders-store.jpg"
+                    src="/images/real/founders-family.jpg"
                     alt="The founders at Maruti Jewellers"
                     loading="lazy"
                   />
-                  <figcaption>The founders at Maruti Jewellers</figcaption>
-                </figure>
-                <figure className="founder-photo">
-                  <img
-                    src="/images/real/founders-family.jpg"
-                    alt="A family photograph connected with Maruti Jewellers"
-                    loading="lazy"
-                  />
-                  <figcaption>Family dedication &amp; partnership</figcaption>
+                  <figcaption>The Founders — Maruti Jewellers</figcaption>
                 </figure>
               </div>
 
               <div className="founder-card__body">
-                <span className="eyebrow">{STORY_CONTENT.founder.eyebrow}</span>
+                <SplitFlapText
+                  text={STORY_CONTENT.founder.eyebrow}
+                  as="span"
+                  className="founder-card__eyebrow-flap"
+                />
                 <h2 className="founder-card__title">{STORY_CONTENT.founder.title}</h2>
                 <p className="founder-card__name">
                   {STORY_CONTENT.founder.name} — <span>{STORY_CONTENT.founder.role}</span>

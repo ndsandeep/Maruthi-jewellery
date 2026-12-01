@@ -36,9 +36,9 @@ const DEFAULT_LEGAL = {
   privacy:
     'Maruti Jewellers respects your privacy. Contact and enquiry details submitted through our website or WhatsApp enquiry forms are used solely to assist you with showroom appointments and jewellery information.',
   terms:
-    'All jewellery weights, indicative prices, and specifications displayed on this showcase website are for reference. Final billing, net weight, and BIS hallmark verification are provided in-person at our Monda Market, Secunderabad showroom.',
+    'All jewellery weights, indicative prices, and specifications displayed on this showcase website are for reference. Final billing, net weight, and purity verification are provided in-person at our Monda Market, Secunderabad showroom.',
   purity:
-    'Every gold ornament at Maruti Jewellers is offered with transparent purity details, BIS hallmarking verification where applicable, and clear weight and price calculation.',
+    'Every gold ornament at Maruti Jewellers is offered with transparent purity details, purity verification where applicable, and clear weight and price calculation.',
 }
 
 function readStore(key, fallback) {

@@ -186,7 +186,7 @@ export const JEWELLERY_ITEMS = [
     weight: '38.4 g (Approx.)',
     availability: 'Available in Showroom',
     tags: ['trending', 'gold', 'necklaces', 'temple', 'traditional', 'bridal'],
-    metal: '22K BIS Hallmarked Gold',
+    metal: '22K Pure Gold',
     craftsmanship: 'Hand-carved temple motifs with fine granulation and pearl edging',
     description:
       'An heirloom temple necklace celebrating classical South Indian artistry with architectural arches and radiant gold drops.',
@@ -298,7 +298,7 @@ export const JEWELLERY_ITEMS = [
     weight: '19.5 g (Pair, Approx.)',
     availability: 'Available in Showroom',
     tags: ['trending', 'gold', 'bangles', 'bracelets', 'traditional', 'temple', 'antique'],
-    metal: '22K BIS Hallmarked Gold',
+    metal: '22K Pure Gold',
     craftsmanship: 'Fine hand-twisted wire filigree and beaded edgework finished in our atelier',
     description:
       'Lightweight yet richly textured gold bangles crafted for daily wear and festive layering.',
@@ -314,7 +314,7 @@ export const JEWELLERY_ITEMS = [
     weight: '54.2 g (Approx.)',
     availability: 'Made to Order / Showroom',
     tags: ['gold', 'necklaces', 'earrings', 'bridal', 'temple', 'traditional', 'mangalsutra'],
-    metal: '22K BIS Hallmarked Gold',
+    metal: '22K Pure Gold',
     craftsmanship: 'Articulated peacock filigree collar with ruby Kemp highlights',
     description:
       'Designed to sit gracefully along the collarbone for grand wedding ceremonies and receptions.',
@@ -458,7 +458,7 @@ export const JEWELLERY_ITEMS = [
     weight: '18.2 g (Approx.)',
     availability: 'Available in Showroom',
     tags: ['gold', 'mangalsutra', 'traditional', 'antique', 'pendant-sets'],
-    metal: '22K BIS Hallmarked Gold',
+    metal: '22K Pure Gold',
     craftsmanship: 'Double-strand gold and black bead chain with sculpted vati cups',
     description:
       'A classic heritage Mangalsutra crafted for everyday wear and timeless bridal significance.',
@@ -490,7 +490,7 @@ export const JEWELLERY_ITEMS = [
     weight: '7.9 g (Approx.)',
     availability: 'Available in Showroom',
     tags: ['gold', 'rings', 'antique', 'traditional'],
-    metal: '22K BIS Hallmarked Gold',
+    metal: '22K Pure Gold',
     craftsmanship: 'Hand-chiselled floral bezel crafted by master goldsmiths',
     description:
       'A heritage-inspired gold ring balancing bold sculptural character with everyday comfort.',
@@ -522,7 +522,7 @@ export const JEWELLERY_ITEMS = [
     weight: '11.2 g (Approx.)',
     availability: 'Available in Showroom',
     tags: ['gold', 'bracelets', 'traditional', 'contemporary'],
-    metal: '22K BIS Hallmarked Gold',
+    metal: '22K Pure Gold',
     craftsmanship: 'Hand-burnished oval links with subtle floral clasp motif',
     description:
       'Warm 22K gold links designed for comfortable daily wear and timeless stacking.',
@@ -538,7 +538,7 @@ export const JEWELLERY_ITEMS = [
     weight: '42.0 g (Approx.)',
     availability: 'Available in Showroom',
     tags: ['trending', 'gold', 'necklaces', 'temple', 'traditional', 'bridal'],
-    metal: '22K BIS Hallmarked Gold',
+    metal: '22K Pure Gold',
     craftsmanship: 'Overlapping heritage coin medallions with temple border finish',
     description:
       'Inspired by classical South Indian bridal heirlooms with gleaming coin motifs.',
@@ -602,7 +602,7 @@ export const JEWELLERY_ITEMS = [
     weight: '15.4 g (Approx.)',
     availability: 'Available in Showroom',
     tags: ['gold', 'earrings', 'bridal', 'traditional', 'antique'],
-    metal: '22K BIS Hallmarked Gold',
+    metal: '22K Pure Gold',
     craftsmanship: 'Crescent filigree lattice with delicate pearl cluster drops',
     description:
       'Statement festive chandbalis balancing intricate heritage craft with graceful drape.',
@@ -618,7 +618,7 @@ export const JEWELLERY_ITEMS = [
     weight: '20.4 g (Approx.)',
     availability: 'Available in Showroom',
     tags: ['gold', 'mangalsutra', 'bridal', 'traditional'],
-    metal: '22K BIS Hallmarked Gold',
+    metal: '22K Pure Gold',
     craftsmanship: 'Double black-bead strands with sculpted temple gold pendant',
     description:
       'A timeless bridal Mangalsutra uniting sacred tradition with heirloom durability.',
@@ -634,7 +634,7 @@ export const JEWELLERY_ITEMS = [
     weight: '35.6 g (Approx.)',
     availability: 'Available in Showroom',
     tags: ['trending', 'gold', 'necklaces', 'temple', 'traditional'],
-    metal: '22K BIS Hallmarked Gold',
+    metal: '22K Pure Gold',
     craftsmanship: 'Traditional paisley mango motifs hand-linked with ruby highlights',
     description:
       'An iconic South Indian mango mala crafted for weddings and auspicious ceremonies.',
@@ -682,7 +682,7 @@ export const JEWELLERY_ITEMS = [
     weight: '10.4 g (Approx.)',
     availability: 'Available in Showroom',
     tags: ['trending', 'gold', 'necklaces', 'pendant-sets', 'contemporary'],
-    metal: '22K BIS Hallmarked Gold',
+    metal: '22K Pure Gold',
     craftsmanship: 'Lightweight box-link chains and delicate daily-wear gold pendants',
     description:
       'Comfortable, durable 22K gold chains and daily-wear ornaments arranged for easy comparison.',
