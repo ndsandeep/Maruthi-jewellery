@@ -1,29 +1,31 @@
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
-import Layout from './components/layout/Layout'
-import Home from './pages/Home'
-import OurStory from './pages/OurStory'
-import Jewellery from './pages/Jewellery'
-import ProductDetail from './pages/ProductDetail'
-import Reviews from './pages/Reviews'
-import Contact from './pages/Contact'
-import Admin from './pages/Admin'
+import UserLayout from './user/layouts/UserLayout'
+import Home from './user/pages/Home'
+import OurStory from './user/pages/OurStory'
+import Jewellery from './user/pages/Jewellery'
+import ProductDetail from './user/pages/ProductDetail'
+import Reviews from './user/pages/Reviews'
+import Contact from './user/pages/Contact'
+import AdminApp from './admin/AdminApp'
 
 function AppRoutes() {
   const location = useLocation()
-  const isAdminRoute = location.pathname.startsWith('/marutijewellery/admin')
+  const isAdminRoute =
+    location.pathname.startsWith('/admin') ||
+    location.pathname.startsWith('/marutijewellery/admin')
 
   if (isAdminRoute) {
     return (
       <Routes location={location} key={location.pathname}>
-        <Route path="/marutijewellery/admin" element={<Admin />} />
-        <Route path="/marutijewellery/admin/*" element={<Admin />} />
+        <Route path="/admin/*" element={<AdminApp />} />
+        <Route path="/marutijewellery/admin/*" element={<AdminApp />} />
       </Routes>
     )
   }
 
   return (
-    <Layout>
+    <UserLayout>
       <AnimatePresence mode="wait">
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={<Home />} />
@@ -35,7 +37,7 @@ function AppRoutes() {
           <Route path="*" element={<Home />} />
         </Routes>
       </AnimatePresence>
-    </Layout>
+    </UserLayout>
   )
 }
 
