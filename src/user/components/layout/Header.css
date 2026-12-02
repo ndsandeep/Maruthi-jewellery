@@ -234,19 +234,13 @@
     justify-content: space-between;
     align-items: center;
     width: 100%;
-    gap: 0.5rem;
+    gap: 0.35rem;
     padding-top: 0.25rem;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .desktop-nav::-webkit-scrollbar {
-    display: none;
   }
 
   .desktop-nav__link {
-    font-size: 0.74rem;
-    padding: 0.24rem 0.1rem;
+    font-size: clamp(0.68rem, 3.1vw, 0.76rem);
+    padding: 0.24rem 0.05rem;
     white-space: nowrap;
   }
 }
