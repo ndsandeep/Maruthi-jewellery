@@ -229,12 +229,24 @@
   }
 
   .desktop-nav {
-    gap: 0.45rem 1.05rem;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 0.5rem;
     padding-top: 0.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .desktop-nav::-webkit-scrollbar {
+    display: none;
   }
 
   .desktop-nav__link {
-    font-size: 0.78rem;
-    padding: 0.28rem 0.15rem;
+    font-size: 0.74rem;
+    padding: 0.24rem 0.1rem;
+    white-space: nowrap;
   }
 }
