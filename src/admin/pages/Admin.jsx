@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState, useRef } from 'react'
 import { Link } from 'react-router-dom'
+import SEO from '../../seo/SEO'
 import {
   EmailAuthProvider,
   onAuthStateChanged,
@@ -953,6 +954,7 @@ function Admin() {
 
   return (
     <div className={`admin-shell ${settings.theme === 'dark' ? 'admin-shell--dark' : ''}`}>
+      <SEO page="admin" />
       {/* Top Admin Bar with Theme Toggle & Logout Button at Top Right */}
       <header className="admin-topbar">
         <div className="admin-topbar__left">

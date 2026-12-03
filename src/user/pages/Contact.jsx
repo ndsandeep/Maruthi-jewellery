@@ -12,6 +12,7 @@ import {
 } from 'lucide-react'
 import SocialLinks from '../../shared/components/SocialLinks'
 import PageTransition from '../components/animations/PageTransition'
+import SEO from '../../seo/SEO'
 import PageHero from '../components/common/PageHero'
 import Reveal from '../components/animations/Reveal'
 import Button from '../../shared/components/Button'
@@ -125,6 +126,7 @@ function Contact() {
 
   return (
     <PageTransition>
+      <SEO page="contact" />
       {/* 1. Contact Hero */}
       <PageHero
         title="Contact Us"

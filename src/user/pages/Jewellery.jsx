@@ -3,6 +3,7 @@ import { useSearchParams, Link, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Gem, Search, X } from 'lucide-react'
 import PageTransition from '../components/animations/PageTransition'
+import SEO from '../../seo/SEO'
 import PageHero from '../components/common/PageHero'
 import SectionHeading from '../components/common/SectionHeading'
 import JewelleryCard from '../components/common/JewelleryCard'
@@ -93,6 +94,7 @@ function Jewellery() {
 
   return (
     <PageTransition>
+      <SEO page="jewellery" />
       {/* 1. Hero Section */}
       <PageHero
         title="Jewellery"

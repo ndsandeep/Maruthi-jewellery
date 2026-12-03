@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Star, Quote, CheckCircle2 } from 'lucide-react'
 import PageTransition from '../components/animations/PageTransition'
+import SEO from '../../seo/SEO'
 import PageHero from '../components/common/PageHero'
 import SectionHeading from '../components/common/SectionHeading'
 import Carousel from '../components/common/Carousel'
@@ -72,6 +73,7 @@ function Reviews() {
 
   return (
     <PageTransition>
+      <SEO page="reviews" />
       <PageHero
         title="Customer Reviews"
         subtitle="Real moments and reflections from families who visited Maruti Jewellers in Monda Market, Secunderabad."

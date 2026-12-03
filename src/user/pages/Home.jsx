@@ -11,6 +11,7 @@ import {
   Sparkles,
 } from 'lucide-react'
 import PageTransition from '../components/animations/PageTransition'
+import SEO from '../../seo/SEO'
 import SplitText from '../components/animations/SplitText'
 import Reveal from '../components/animations/Reveal'
 import { TypeText } from '../components/animations/ReactBitsText'
@@ -97,6 +98,7 @@ function Home() {
 
   return (
     <PageTransition>
+      <SEO page="home" />
       {/* 1. Full-Screen Auto-Sliding Hero (1.5s interval) */}
       <section className="hero">
         <div className="hero__media-wrap" aria-hidden="true">

@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { ShieldCheck, Sparkles, HeartHandshake, Compass, Gem, Award, Crown } from 'lucide-react'
 import PageTransition from '../components/animations/PageTransition'
+import SEO from '../../seo/SEO'
 import PageHero from '../components/common/PageHero'
 import SectionHeading from '../components/common/SectionHeading'
 import { SplitFlapText } from '../components/animations/ReactBitsText'
@@ -22,6 +23,7 @@ function OurStory() {
   const profile = useSiteContent('profile')
   return (
     <PageTransition>
+      <SEO page="our-story" />
       {/* 1. Hero Section */}
       <PageHero
         title="Our Story"
