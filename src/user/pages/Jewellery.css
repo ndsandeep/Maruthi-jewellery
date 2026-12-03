@@ -507,3 +507,7 @@
     font-size: 0.75rem;
   }
 }
+
+.jewellery-catalogue-section .section-heading__sub {
+  font-family: 'Lucida Grande', 'Lucida Sans Unicode', 'Lucida Sans', Geneva, Verdana, sans-serif;
+}

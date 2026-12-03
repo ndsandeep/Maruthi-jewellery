@@ -4,6 +4,7 @@ import Header from '../components/layout/Header'
 import Footer from '../components/layout/Footer'
 import WhatsAppFloat from '../components/common/WhatsAppFloat'
 import CookieConsent from '../components/common/CookieConsent'
+import OfferPopup from '../components/common/OfferPopup'
 import { useSiteContent, useSiteContentSyncError } from '../../shared/services/useSiteContent'
 
 function Layout({ children }) {
@@ -32,6 +33,7 @@ function Layout({ children }) {
       <main id="main-content">{children}</main>
       <Footer />
       <WhatsAppFloat />
+      <OfferPopup />
       <CookieConsent />
     </div>
   )

@@ -28,9 +28,9 @@ import {
   CheckCircle2,
   Lock,
   ExternalLink,
-  Pencil,
   Menu,
   ArrowLeft,
+  Pencil,
   Sun,
   Moon,
   X,
@@ -148,7 +148,7 @@ function Admin() {
   // New / Edit Review State
   const [editingReviewId, setEditingReviewId] = useState(null)
   const [editModal, setEditModal] = useState(null)
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const [newReview, setNewReview] = useState({
     name: '',
     city: 'Secunderabad',
@@ -592,6 +592,11 @@ function Admin() {
     await persistContent('offers', next, setOffers, 'Offer deleted.')
   }
 
+  const handleToggleOfferPopup = async (id) => {
+    const next = offers.map((o) => (o.id === id ? { ...o, showPopup: !o.showPopup } : o))
+    await persistContent('offers', next, setOffers, 'Offer popup setting updated.')
+  }
+
   const handleSaveReview = async (e) => {
     e.preventDefault()
     if (!newReview.name.trim() || !newReview.comment.trim()) return
@@ -954,10 +959,10 @@ function Admin() {
           <button
             type="button"
             className="admin-mobile-menu-btn"
-            onClick={() => setMobileMenuOpen((v) => !v)}
+            onClick={() => setMobileNavOpen((prev) => !prev)}
             aria-label="Toggle navigation menu"
           >
-            {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
+            {mobileNavOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
           <img src="/logo.png" alt="" className="admin-topbar__logo" />
           <div>
@@ -995,16 +1000,16 @@ function Admin() {
       )}
 
       <div className="admin-layout">
-        {/* Sidebar Navigation */}
-        {mobileMenuOpen && (
+        {mobileNavOpen && (
           <div
             className="admin-sidebar-backdrop"
-            onClick={() => setMobileMenuOpen(false)}
+            onClick={() => setMobileNavOpen(false)}
             aria-hidden="true"
           />
         )}
+        {/* Sidebar Navigation */}
         <aside
-          className={`admin-sidebar ${mobileMenuOpen ? 'admin-sidebar--open' : ''}`}
+          className={`admin-sidebar ${mobileNavOpen ? 'admin-sidebar--open' : ''}`}
           aria-label="Admin sections"
         >
           {TABS.map((tab) => {
@@ -1017,7 +1022,7 @@ function Admin() {
                 onClick={() => {
                   setActiveTab(tab.id)
                   setEditModal(null)
-                  setMobileMenuOpen(false)
+                  setMobileNavOpen(false)
                 }}
               >
                 <Icon size={18} aria-hidden="true" />
@@ -1423,10 +1428,18 @@ function Admin() {
                 {offers.map((offer) => (
                   <div key={offer.id} className="admin-list-row">
                     <div className="admin-offer-info">
+                      <label className="admin-offer-check" title="Show this offer as website popup">
+                        <input
+                          type="checkbox"
+                          checked={Boolean(offer.showPopup)}
+                          onChange={() => handleToggleOfferPopup(offer.id)}
+                        />
+                        <span>Popup</span>
+                      </label>
                       {offer.image && (
                         <img src={offer.image} alt={offer.title} className="admin-offer-thumb" />
                       )}
-                      <div>
+                      <div className="admin-offer-text">
                         <span className="admin-pill">{offer.badge}</span>
                         <h3>{offer.title}</h3>
                         <p>{offer.description}</p>
@@ -1888,8 +1901,8 @@ function Admin() {
             </div>
           )}
           {editModal && (
-            <div className="admin-section">
-              <div className="admin-edit-page-header">
+            <div className="admin-section admin-edit-page">
+              <div className="admin-edit-page__header">
                 <button
                   type="button"
                   className="admin-btn admin-btn--secondary"
@@ -1906,8 +1919,7 @@ function Admin() {
                 </h1>
               </div>
 
-              <div className="admin-panel">
-
+              <div className="admin-panel" style={{ marginTop: '1rem' }}>
                 <form onSubmit={handleSaveEditModal} className="admin-form">
                   {editModal.type === 'item' && (
                     <div className="admin-form-grid">

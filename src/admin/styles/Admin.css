@@ -573,48 +573,64 @@
   cursor: pointer;
 }
 
-@media (max-width: 960px) {
-  .admin-layout {
-    grid-template-columns: 1fr;
-  }
+.admin-mobile-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--color-text-light);
+  cursor: pointer;
+}
 
+.admin-sidebar-backdrop {
+  display: none;
+}
+
+.admin-edit-page__header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 960px) {
   .admin-mobile-menu-btn {
     display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    border-radius: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    background: rgba(255, 255, 255, 0.1);
-    color: #fff;
-    cursor: pointer;
-    flex-shrink: 0;
   }
 
   .admin-sidebar-backdrop {
+    display: block;
     position: fixed;
     inset: 0;
-    z-index: 1090;
+    z-index: 140;
     background: rgba(0, 0, 0, 0.45);
+  }
+
+  .admin-layout {
+    grid-template-columns: 1fr;
   }
 
   .admin-sidebar {
     position: fixed;
     left: 0;
-    top: 0;
+    top: 56px;
     bottom: 0;
-    width: 240px;
-    z-index: 1100;
+    width: 250px;
+    z-index: 150;
     flex-direction: column;
     overflow-y: auto;
-    padding-top: 1.25rem;
+    border-right: 1px solid var(--adm-border);
+    border-bottom: 0;
     transform: translateX(-100%);
     transition: transform 0.25s ease;
-    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.18);
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.18);
   }
 
-  .admin-sidebar--open {
+  .admin-sidebar.admin-sidebar--open {
     transform: translateX(0);
   }
 
@@ -632,16 +648,42 @@
   }
 }
 
-.admin-mobile-menu-btn {
-  display: none;
+.admin-offer-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  min-width: 0;
+  flex: 1;
 }
 
-.admin-edit-page-header {
-  display: flex;
+.admin-offer-check {
+  display: inline-flex;
+  flex-direction: column;
   align-items: center;
-  gap: 14px;
-  margin-bottom: 18px;
-  flex-wrap: wrap;
+  gap: 0.2rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--adm-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+  padding-top: 0.2rem;
+}
+
+.admin-offer-check input[type='checkbox'] {
+  width: 17px;
+  height: 17px;
+  accent-color: #0e3826;
+  cursor: pointer;
+}
+
+.admin-offer-text {
+  min-width: 0;
+  flex: 1;
+}
+
+.admin-list-row .admin-card-actions {
+  flex-shrink: 0;
+  flex-wrap: nowrap;
 }
 
 .admin-modal-overlay {
@@ -684,14 +726,33 @@
   font-size: 1.15rem;
 }
 
-@media (max-width: 580px) {
+@media (max-width: 768px) {
+  .admin-shell {
+    overflow-x: hidden;
+  }
+
   .admin-topbar {
-    padding: 0.65rem 0.85rem;
+    padding: 0.6rem 0.85rem;
     gap: 0.5rem;
   }
 
+  .admin-topbar__left {
+    min-width: 0;
+    gap: 0.45rem;
+  }
+
+  .admin-topbar__logo {
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+  }
+
   .admin-topbar__title {
-    font-size: 0.95rem;
+    font-size: 0.85rem;
+    line-height: 1.15;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .admin-topbar__sub {
@@ -699,33 +760,59 @@
   }
 
   .admin-topbar__right {
-    display: flex;
-    flex-direction: row;
     flex-wrap: nowrap;
-    align-items: center;
-    gap: 0.35rem;
+    flex-shrink: 0;
+    gap: 0.3rem;
   }
 
   .admin-topbar__right .admin-btn {
-    padding: 0.38rem 0.58rem;
-    font-size: 0.74rem;
+    padding: 0.36rem 0.48rem;
+    font-size: 0.7rem;
     white-space: nowrap;
   }
 
+  @media (max-width: 480px) {
+    .admin-topbar__right .admin-btn span {
+      display: none;
+    }
+
+    .admin-topbar__right .admin-btn {
+      padding: 0.42rem;
+    }
+  }
+
   .admin-main {
+    padding: 1rem 0.85rem;
+  }
+
+  .admin-panel {
     padding: 1rem;
   }
 
-  .admin-stats,
-  .admin-items-grid,
-  .admin-theme-picker {
+  .admin-h1 {
+    font-size: 1.35rem;
+  }
+
+  .admin-stats {
     grid-template-columns: repeat(2, 1fr);
     gap: 0.75rem;
+  }
+
+  .admin-items-grid,
+  .admin-theme-picker {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
   }
 
   .admin-list-row {
     flex-direction: column;
     align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .admin-card-actions {
+    flex-wrap: wrap;
+    width: 100%;
   }
 
   .admin-login-card {

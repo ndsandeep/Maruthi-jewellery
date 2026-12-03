@@ -414,11 +414,15 @@ function Home() {
               fontVariant="galgo"
               headingColor="#14213d"
             />
-            <div className="offers-grid">
-              {offers.map((offer) => (
-                <article className="offer-card" key={offer.id}>
+            <div className="offers-grid offers-scroll-stack">
+              {offers.map((offer, idx) => (
+                <article
+                  className="offer-card offer-card--stack"
+                  key={offer.id}
+                  style={{ '--stack-index': idx }}
+                >
                   {offer.badge && <span className="eyebrow">{offer.badge}</span>}
-                  <h3>{offer.title}</h3>
+                  <h3 className="offer-card__title">{offer.title}</h3>
                   <p>{offer.description}</p>
                   {offer.validUntil && <small>{offer.validUntil}</small>}
                 </article>
@@ -435,16 +439,16 @@ function Home() {
             eyebrow="Our Promise"
             title="Why Choose Maruti Jewellery?"
             fontVariant="humane"
-            headingColor="#00afb9"
+            headingColor="#b91c1c"
             textAnimation="blur"
           />
 
-          <div className="values-grid">
+          <div className="values-grid values-scroll-stack">
             {BRAND_VALUES.map((val, idx) => {
               const Icon = VALUE_ICONS[val.id] || Gem
               return (
-                <Reveal key={val.id} variant="up" delay={idx * 0.06}>
-                  <div className="value-card">
+                <Reveal key={val.id} variant="up" delay={idx * 0.08}>
+                  <div className="value-card value-card--stack" style={{ '--stack-index': idx }}>
                     <span className="value-card__icon" aria-hidden="true">
                       <Icon size={24} />
                     </span>
