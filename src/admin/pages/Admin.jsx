@@ -28,10 +28,12 @@ import {
   CheckCircle2,
   Lock,
   ExternalLink,
-  ArrowLeft,
   Pencil,
+  Menu,
+  ArrowLeft,
   Sun,
   Moon,
+  X,
 } from 'lucide-react'
 import {
   DEFAULT_USERS,
@@ -146,6 +148,7 @@ function Admin() {
   // New / Edit Review State
   const [editingReviewId, setEditingReviewId] = useState(null)
   const [editModal, setEditModal] = useState(null)
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [newReview, setNewReview] = useState({
     name: '',
     city: 'Secunderabad',
@@ -948,6 +951,14 @@ function Admin() {
       {/* Top Admin Bar with Theme Toggle & Logout Button at Top Right */}
       <header className="admin-topbar">
         <div className="admin-topbar__left">
+          <button
+            type="button"
+            className="admin-mobile-menu-btn"
+            onClick={() => setMobileMenuOpen((v) => !v)}
+            aria-label="Toggle navigation menu"
+          >
+            {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
+          </button>
           <img src="/logo.png" alt="" className="admin-topbar__logo" />
           <div>
             <strong className="admin-topbar__title">Maruti Jewellers</strong>
@@ -985,7 +996,17 @@ function Admin() {
 
       <div className="admin-layout">
         {/* Sidebar Navigation */}
-        <aside className="admin-sidebar" aria-label="Admin sections">
+        {mobileMenuOpen && (
+          <div
+            className="admin-sidebar-backdrop"
+            onClick={() => setMobileMenuOpen(false)}
+            aria-hidden="true"
+          />
+        )}
+        <aside
+          className={`admin-sidebar ${mobileMenuOpen ? 'admin-sidebar--open' : ''}`}
+          aria-label="Admin sections"
+        >
           {TABS.map((tab) => {
             const Icon = tab.icon
             return (
@@ -996,6 +1017,7 @@ function Admin() {
                 onClick={() => {
                   setActiveTab(tab.id)
                   setEditModal(null)
+                  setMobileMenuOpen(false)
                 }}
               >
                 <Icon size={18} aria-hidden="true" />
@@ -1007,10 +1029,8 @@ function Admin() {
 
         {/* Main Content */}
         <main className="admin-main">
-          {!editModal && (
-            <>
-              {activeTab === 'dashboard' && (
-                <div className="admin-section">
+          {!editModal && activeTab === 'dashboard' && (
+            <div className="admin-section">
               <h1 className="admin-h1">Dashboard Overview</h1>
               <div className="admin-stats">
                 <div className="admin-stat-card">
@@ -1051,7 +1071,7 @@ function Admin() {
             </div>
           )}
 
-          {activeTab === 'profile' && (
+          {!editModal && activeTab === 'profile' && (
             <div className="admin-section">
               <h1 className="admin-h1">Showroom Profile</h1>
               <form onSubmit={handleSaveProfile} className="admin-panel admin-form">
@@ -1104,7 +1124,7 @@ function Admin() {
             </div>
           )}
 
-          {(activeTab === 'products' || activeTab === 'jewellery') && (
+          {!editModal && (activeTab === 'products' || activeTab === 'jewellery') && (
             <div className="admin-section">
               <h1 className="admin-h1">
                 {activeTab === 'products' ? 'Products Manager' : 'Jewellery Showcase Manager'}
@@ -1266,7 +1286,7 @@ function Admin() {
           )}
 
           {/* Categories Section (Gold, Diamond, Platinum, Silver, etc.) */}
-          {activeTab === 'categories' && (
+          {!editModal && activeTab === 'categories' && (
             <div className="admin-section">
               <h1 className="admin-h1">Categories Manager ({categories.length})</h1>
 
@@ -1337,7 +1357,7 @@ function Admin() {
             </div>
           )}
 
-          {activeTab === 'offers' && (
+          {!editModal && activeTab === 'offers' && (
             <div className="admin-section">
               <h1 className="admin-h1">Offers Manager</h1>
               <form onSubmit={handleAddOffer} className="admin-panel admin-form">
@@ -1434,7 +1454,7 @@ function Admin() {
             </div>
           )}
 
-          {activeTab === 'reviews' && (
+          {!editModal && activeTab === 'reviews' && (
             <div className="admin-section">
               <h1 className="admin-h1">Reviews Manager ({reviews.length})</h1>
               {pendingReviews.length > 0 && (
@@ -1618,7 +1638,7 @@ function Admin() {
           )}
 
           {/* User Management Section */}
-          {activeTab === 'users' && (
+          {!editModal && activeTab === 'users' && (
             <div className="admin-section">
               <h1 className="admin-h1">User Management ({users.length})</h1>
 
@@ -1710,7 +1730,7 @@ function Admin() {
             </div>
           )}
 
-          {activeTab === 'legal' && (
+          {!editModal && activeTab === 'legal' && (
             <div className="admin-section">
               <h1 className="admin-h1">Legal Pages</h1>
               <form onSubmit={handleSaveLegal} className="admin-panel admin-form">
@@ -1746,7 +1766,7 @@ function Admin() {
           )}
 
           {/* Settings Section */}
-          {activeTab === 'settings' && (
+          {!editModal && activeTab === 'settings' && (
             <div className="admin-section">
               <h1 className="admin-h1">Admin Settings</h1>
 
@@ -1867,8 +1887,6 @@ function Admin() {
               </div>
             </div>
           )}
-            </>
-          )}
           {editModal && (
             <div className="admin-section">
               <div className="admin-edit-page-header">
@@ -1888,7 +1906,7 @@ function Admin() {
                 </h1>
               </div>
 
-              <div className="admin-panel" style={{ marginTop: '1rem' }}>
+              <div className="admin-panel">
 
                 <form onSubmit={handleSaveEditModal} className="admin-form">
                   {editModal.type === 'item' && (

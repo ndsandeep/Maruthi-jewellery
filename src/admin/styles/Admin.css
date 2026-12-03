@@ -573,29 +573,53 @@
   cursor: pointer;
 }
 
-.admin-edit-page-header {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  flex-wrap: wrap;
-}
-
 @media (max-width: 960px) {
   .admin-layout {
-    grid-template-columns: 165px 1fr;
+    grid-template-columns: 1fr;
+  }
+
+  .admin-mobile-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .admin-sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1090;
+    background: rgba(0, 0, 0, 0.45);
   }
 
   .admin-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 240px;
+    z-index: 1100;
     flex-direction: column;
-    padding: 0.75rem 0.5rem;
-    border-right: 1px solid var(--adm-border);
-    border-bottom: 0;
+    overflow-y: auto;
+    padding-top: 1.25rem;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.18);
+  }
+
+  .admin-sidebar--open {
+    transform: translateX(0);
   }
 
   .admin-nav-item {
-    padding: 0.58rem 0.7rem;
-    font-size: 0.82rem;
-    gap: 0.5rem;
+    white-space: nowrap;
   }
 
   .admin-stats,
@@ -606,6 +630,18 @@
   .admin-form-grid {
     grid-template-columns: 1fr;
   }
+}
+
+.admin-mobile-menu-btn {
+  display: none;
+}
+
+.admin-edit-page-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
 }
 
 .admin-modal-overlay {
@@ -651,8 +687,11 @@
 @media (max-width: 580px) {
   .admin-topbar {
     padding: 0.65rem 0.85rem;
-    flex-wrap: wrap;
-    gap: 0.55rem;
+    gap: 0.5rem;
+  }
+
+  .admin-topbar__title {
+    font-size: 0.95rem;
   }
 
   .admin-topbar__sub {
@@ -660,33 +699,21 @@
   }
 
   .admin-topbar__right {
-    width: 100%;
-    justify-content: flex-end;
-    gap: 0.4rem;
-    flex-wrap: wrap;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.35rem;
   }
 
   .admin-topbar__right .admin-btn {
-    padding: 0.4rem 0.62rem;
-    font-size: 0.76rem;
-  }
-
-  .admin-layout {
-    grid-template-columns: 126px 1fr;
-  }
-
-  .admin-sidebar {
-    padding: 0.6rem 0.35rem;
-  }
-
-  .admin-nav-item {
-    padding: 0.5rem 0.5rem;
+    padding: 0.38rem 0.58rem;
     font-size: 0.74rem;
-    gap: 0.4rem;
+    white-space: nowrap;
   }
 
   .admin-main {
-    padding: 0.85rem;
+    padding: 1rem;
   }
 
   .admin-stats,
