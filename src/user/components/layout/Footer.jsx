@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom'
 import { Phone, Mail, MapPin } from 'lucide-react'
 import SocialLinks from '../../../shared/components/SocialLinks'
-import { BRAND_INFO } from '../../../shared/constants/story'
+import { useSiteContent } from '../../../shared/services/useSiteContent'
 import './Footer.css'
 
 function Footer() {
   const year = new Date().getFullYear()
+  const profile = useSiteContent('profile')
 
   return (
     <footer className="site-footer">
@@ -20,7 +21,7 @@ function Footer() {
             </div>
           </Link>
           <p className="site-footer__desc">
-            {BRAND_INFO.tagline}. A family-run showroom built on 20 years of jewellery trade
+            {profile.tagline}. A family-run showroom built on 20 years of jewellery trade
             experience in Monda Market, Secunderabad.
           </p>
           <SocialLinks className="site-footer__socials" size={16} />
@@ -56,15 +57,15 @@ function Footer() {
           <ul className="site-footer__contact">
             <li>
               <Phone size={15} aria-hidden="true" />
-              <a href={`tel:${BRAND_INFO.phone.replace(/\s+/g, '')}`}>{BRAND_INFO.phone}</a>
+              <a href={`tel:${profile.phone.replace(/\s+/g, '')}`}>{profile.phone}</a>
             </li>
             <li>
               <Mail size={15} aria-hidden="true" />
-              <a href={`mailto:${BRAND_INFO.email}`}>{BRAND_INFO.email}</a>
+              <a href={`mailto:${profile.email}`}>{profile.email}</a>
             </li>
             <li>
               <MapPin size={15} aria-hidden="true" />
-              <span>{BRAND_INFO.address}</span>
+              <span>{profile.address}</span>
             </li>
           </ul>
         </div>
@@ -72,7 +73,7 @@ function Footer() {
 
       <div className="site-footer__bottom">
         <div className="container site-footer__bottom-inner">
-          <p>&copy; {year} {BRAND_INFO.name}. All Rights Reserved.</p>
+          <p>&copy; {year} {profile.name}. All Rights Reserved.</p>
           <p className="site-footer__note">
             Developed by{' '}
             <a

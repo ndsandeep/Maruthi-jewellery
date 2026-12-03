@@ -641,3 +641,29 @@
     aspect-ratio: 16 / 10;
   }
 }
+.offers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+.offer-card {
+  padding: 1.5rem;
+  border: 1px solid var(--border-gold-subtle);
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+.offer-card h3 {
+  margin: 0.5rem 0;
+  color: var(--color-espresso-950);
+}
+
+.offer-card p {
+  margin: 0 0 0.75rem;
+  line-height: 1.6;
+}
+
+.offer-card small {
+  color: #745f4b;
+}

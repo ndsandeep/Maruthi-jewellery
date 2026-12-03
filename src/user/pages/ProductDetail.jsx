@@ -16,20 +16,20 @@ import Button from '../../shared/components/Button'
 import JewelleryCard from '../components/common/JewelleryCard'
 import WhatsAppModal from '../../shared/components/WhatsAppModal'
 import SectionHeading from '../components/common/SectionHeading'
-import { getStoreItems } from '../../shared/utils/adminStore'
+import { useSiteContent } from '../../shared/services/useSiteContent'
 import './ProductDetail.css'
 
 function ProductDetail() {
   const { id } = useParams()
-  const storeItems = getStoreItems()
+  const storeItems = useSiteContent('items')
+  const settings = useSiteContent('settings')
   const item = storeItems.find((entry) => entry.id === id) || storeItems[0]
-  const gallery = item.images && item.images.length > 0 ? item.images : [item.image]
-
   const [selectedIdx, setSelectedIdx] = useState(0)
   const [isHovering, setIsHovering] = useState(false)
   const [isClickZoomed, setIsClickZoomed] = useState(false)
   const [origin, setOrigin] = useState({ x: 50, y: 50 })
   const [waOpen, setWaOpen] = useState(false)
+  const gallery = item ? (item.images?.length ? item.images : [item.image]) : []
 
   const handleMouseMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect()
@@ -47,7 +47,20 @@ function ProductDetail() {
 
   const zoomScale = isClickZoomed ? 2.15 : isHovering ? 1.55 : 1
 
-  const relatedItems = storeItems.filter((p) => p.id !== item.id).slice(0, 4)
+  const relatedItems = item ? storeItems.filter((p) => p.id !== item.id).slice(0, 4) : []
+
+  if (!item) {
+    return (
+      <PageTransition>
+        <section className="product-detail section section--ivory">
+          <div className="container">
+            <p>This jewellery piece is currently unavailable.</p>
+            <Link to="/jewellery">Browse the collection</Link>
+          </div>
+        </section>
+      </PageTransition>
+    )
+  }
 
   return (
     <PageTransition>
@@ -143,7 +156,7 @@ function ProductDetail() {
 
               <h1 className="product-info-card__title">{item.title}</h1>
 
-              {item.price && (
+              {settings.showIndicativePrices && item.price && (
                 <div className="product-info-card__price-row">
                   <span className="product-info-card__price">{item.price}</span>
                   <span className="product-info-card__price-note">Indicative Showroom Price</span>

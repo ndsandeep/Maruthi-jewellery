@@ -24,8 +24,8 @@ import {
   JEWELLERY_WORLD_CARDS,
   MOOD_COLLECTIONS,
 } from '../../shared/constants/collections'
-import { getStoreItems } from '../../shared/utils/adminStore'
-import { BRAND_INFO, BRAND_VALUES } from '../../shared/constants/story'
+import { BRAND_VALUES } from '../../shared/constants/story'
+import { useSiteContent } from '../../shared/services/useSiteContent'
 import {
   heroModelImg,
   moodWomenImg,
@@ -79,6 +79,9 @@ const HERO_SLIDES = [
 
 function Home() {
   const [heroIdx, setHeroIdx] = useState(0)
+  const allItems = useSiteContent('items')
+  const profile = useSiteContent('profile')
+  const offers = useSiteContent('offers').filter((offer) => offer.active)
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -87,7 +90,6 @@ function Home() {
     return () => clearInterval(timer)
   }, [])
 
-  const allItems = getStoreItems()
   const trendingItems = allItems.filter((item) => item.tags?.includes('trending')).slice(0, 12)
   const signatureItems = allItems
     .filter((item) => item.tags?.includes('bridal') || item.tags?.includes('temple') || item.tags?.includes('diamond'))
@@ -403,6 +405,29 @@ function Home() {
         </div>
       </section>
 
+      {offers.length > 0 && (
+        <section className="section section--ivory">
+          <div className="container">
+            <SectionHeading
+              eyebrow="Showroom Highlights"
+              title="Current Offers"
+              fontVariant="galgo"
+              headingColor="#14213d"
+            />
+            <div className="offers-grid">
+              {offers.map((offer) => (
+                <article className="offer-card" key={offer.id}>
+                  {offer.badge && <span className="eyebrow">{offer.badge}</span>}
+                  <h3>{offer.title}</h3>
+                  <p>{offer.description}</p>
+                  {offer.validUntil && <small>{offer.validUntil}</small>}
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* 10. Brand Values */}
       <section className="section section--white">
         <div className="container">
@@ -454,8 +479,8 @@ function Home() {
                 <div className="showroom-cta__address">
                   <MapPin size={18} aria-hidden="true" />
                   <div>
-                    <strong>{BRAND_INFO.name}</strong>
-                    <span>{BRAND_INFO.address}</span>
+                    <strong>{profile.name}</strong>
+                    <span>{profile.address}</span>
                   </div>
                 </div>
                 <div className="showroom-cta__actions">

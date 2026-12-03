@@ -15,9 +15,7 @@ const KEYS = {
   USERS: 'mj_admin_users_v1',
 }
 
-export const DEFAULT_PASSCODE = 'maruti2025'
-
-const DEFAULT_SETTINGS = {
+export const DEFAULT_SETTINGS = {
   theme: 'light',
   showIndicativePrices: true,
   enableWhatsappFloat: true,
@@ -25,7 +23,7 @@ const DEFAULT_SETTINGS = {
   compactAdminCards: false,
 }
 
-const DEFAULT_CATEGORIES = COLLECTION_CATEGORIES.filter((c) => c.id !== 'all').map((c) => ({
+export const DEFAULT_CATEGORIES = COLLECTION_CATEGORIES.filter((c) => c.id !== 'all').map((c) => ({
   id: c.id,
   label: c.label,
   metalType: c.id.includes('diamond')
@@ -36,7 +34,7 @@ const DEFAULT_CATEGORIES = COLLECTION_CATEGORIES.filter((c) => c.id !== 'all').m
   active: true,
 }))
 
-const DEFAULT_USERS = [
+export const DEFAULT_USERS = [
   {
     id: 'usr-1',
     name: 'Maruti Founder',
@@ -63,7 +61,7 @@ const DEFAULT_USERS = [
   },
 ]
 
-const DEFAULT_OFFERS = [
+export const DEFAULT_OFFERS = [
   {
     id: 'offer-1',
     title: 'Bridal Trousseau Consultation',
@@ -84,7 +82,7 @@ const DEFAULT_OFFERS = [
   },
 ]
 
-const DEFAULT_LEGAL = {
+export const DEFAULT_LEGAL = {
   privacy:
     'Maruti Jewellers respects your privacy. Contact and enquiry details submitted through our website or WhatsApp enquiry forms are used solely to assist you with showroom appointments and jewellery information.',
   terms:
@@ -103,95 +101,43 @@ function readStore(key, fallback) {
   }
 }
 
-function writeStore(key, value) {
-  try {
-    localStorage.setItem(key, JSON.stringify(value))
-  } catch {
-    // Ignore storage quota errors
-  }
-}
-
 export function getStoreItems() {
   return readStore(KEYS.ITEMS, JEWELLERY_ITEMS)
-}
-
-export function saveStoreItems(items) {
-  writeStore(KEYS.ITEMS, items)
 }
 
 export function getStoreReviews() {
   return readStore(KEYS.REVIEWS, SAMPLE_REVIEWS)
 }
 
-export function saveStoreReviews(reviews) {
-  writeStore(KEYS.REVIEWS, reviews)
-}
-
 export function getStoreOffers() {
   return readStore(KEYS.OFFERS, DEFAULT_OFFERS)
-}
-
-export function saveStoreOffers(offers) {
-  writeStore(KEYS.OFFERS, offers)
 }
 
 export function getStoreProfile() {
   return readStore(KEYS.PROFILE, BRAND_INFO)
 }
 
-export function saveStoreProfile(profile) {
-  writeStore(KEYS.PROFILE, profile)
-}
-
 export function getStoreLegal() {
   return readStore(KEYS.LEGAL, DEFAULT_LEGAL)
-}
-
-export function saveStoreLegal(legal) {
-  writeStore(KEYS.LEGAL, legal)
-}
-
-export function isAdminAuthenticated() {
-  return readStore(KEYS.AUTH, false) === true
-}
-
-export function setAdminAuthenticated(val) {
-  writeStore(KEYS.AUTH, Boolean(val))
-}
-
-export function getAdminPasscode() {
-  return readStore(KEYS.PASSCODE, DEFAULT_PASSCODE)
-}
-
-export function saveAdminPasscode(code) {
-  writeStore(KEYS.PASSCODE, code)
-}
-
-export function resetAdminPasscode() {
-  writeStore(KEYS.PASSCODE, DEFAULT_PASSCODE)
-  return DEFAULT_PASSCODE
 }
 
 export function getAdminSettings() {
   return readStore(KEYS.SETTINGS, DEFAULT_SETTINGS)
 }
 
-export function saveAdminSettings(settings) {
-  writeStore(KEYS.SETTINGS, settings)
-}
-
 export function getStoreCategories() {
   return readStore(KEYS.CATEGORIES, DEFAULT_CATEGORIES)
-}
-
-export function saveStoreCategories(categories) {
-  writeStore(KEYS.CATEGORIES, categories)
 }
 
 export function getAdminUsers() {
   return readStore(KEYS.USERS, DEFAULT_USERS)
 }
 
-export function saveAdminUsers(users) {
-  writeStore(KEYS.USERS, users)
+export function clearLegacyAdminCredentials() {
+  try {
+    localStorage.removeItem(KEYS.AUTH)
+    localStorage.removeItem(KEYS.PASSCODE)
+  } catch (error) {
+    console.error('Unable to remove the old local admin credentials:', error)
+  }
 }

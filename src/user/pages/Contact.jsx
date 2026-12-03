@@ -16,7 +16,7 @@ import PageHero from '../components/common/PageHero'
 import Reveal from '../components/animations/Reveal'
 import Button from '../../shared/components/Button'
 import WhatsAppModal from '../../shared/components/WhatsAppModal'
-import { BRAND_INFO } from '../../shared/constants/story'
+import { useSiteContent } from '../../shared/services/useSiteContent'
 import { showroomDisplayImg } from '../assets/images'
 import './Contact.css'
 
@@ -29,6 +29,7 @@ const INITIAL_FORM = {
 
 function Contact() {
   const location = useLocation()
+  const profile = useSiteContent('profile')
   const [form, setForm] = useState(() => ({
     ...INITIAL_FORM,
     message: location.state?.pieceName
@@ -81,7 +82,7 @@ function Contact() {
     if (!serviceId || !templateId || !publicKey) {
       setStatus({
         type: 'error',
-        text: `Enquiry delivery is not configured yet (missing EmailJS environment keys). Please reach us directly at ${BRAND_INFO.email} or ${BRAND_INFO.phone}.`,
+        text: `Enquiry delivery is not configured yet (missing EmailJS environment keys). Please reach us directly at ${profile.email} or ${profile.phone}.`,
       })
       return
     }
@@ -115,7 +116,7 @@ function Contact() {
     } catch {
       setStatus({
         type: 'error',
-        text: `We could not send your enquiry right now. Please try again later or contact us at ${BRAND_INFO.email}.`,
+        text: `We could not send your enquiry right now. Please try again later or contact us at ${profile.email}.`,
       })
     } finally {
       setSubmitting(false)
@@ -152,8 +153,8 @@ function Contact() {
                   </span>
                   <div>
                     <strong>Phone</strong>
-                    <a href={`tel:${BRAND_INFO.phone.replace(/\s+/g, '')}`}>{BRAND_INFO.phone}</a>
-                    <span className="contact-detail__sub">{BRAND_INFO.hours}</span>
+                    <a href={`tel:${profile.phone.replace(/\s+/g, '')}`}>{profile.phone}</a>
+                    <span className="contact-detail__sub">{profile.hours}</span>
                   </div>
                 </div>
 
@@ -168,7 +169,7 @@ function Contact() {
                       onClick={() => setWaOpen(true)}
                       className="contact-wa-trigger"
                     >
-                      {BRAND_INFO.whatsappDisplay}
+                      {profile.whatsappDisplay}
                     </button>
                     <span className="contact-detail__sub">Direct jewellery enquiries</span>
                   </div>
@@ -180,7 +181,7 @@ function Contact() {
                   </span>
                   <div>
                     <strong>Email</strong>
-                    <a href={`mailto:${BRAND_INFO.email}`}>{BRAND_INFO.email}</a>
+                    <a href={`mailto:${profile.email}`}>{profile.email}</a>
                   </div>
                 </div>
 
@@ -190,7 +191,7 @@ function Contact() {
                   </span>
                   <div>
                     <strong>Showroom Address</strong>
-                    <span>{BRAND_INFO.address}</span>
+                    <span>{profile.address}</span>
                   </div>
                 </div>
 
@@ -200,7 +201,7 @@ function Contact() {
                   </span>
                   <div>
                     <strong>Showroom Hours</strong>
-                    <span>{BRAND_INFO.hours}</span>
+                    <span>{profile.hours}</span>
                   </div>
                 </div>
               </div>
@@ -300,13 +301,13 @@ function Contact() {
       </section>
 
       {/* 3. Showroom Map Notice (Only render interactive map when real address is supplied) */}
-      {!BRAND_INFO.isAddressPlaceholder ? (
+      {!profile.isAddressPlaceholder ? (
         <section className="section section--cream">
           <div className="container">
             <div className="map-card">
               <iframe
                 title="Maruti Jewellery Showroom Location"
-                src={`https://www.google.com/maps?q=${encodeURIComponent(BRAND_INFO.address)}&output=embed`}
+                src={`https://www.google.com/maps?q=${encodeURIComponent(profile.address)}&output=embed`}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />

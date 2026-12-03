@@ -1,2 +1,2 @@
-// Placeholder for future Firebase User services (Firestore read-only queries, Storage)
+// Customer-facing Firestore subscriptions are implemented in the shared site content service.
 export {}

@@ -1,10 +1,11 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, MessageCircle, Send } from 'lucide-react'
-import { BRAND_INFO } from '../constants/story'
+import { useSiteContent } from '../services/useSiteContent'
 import './WhatsAppModal.css'
 
 function WhatsAppModal({ isOpen, onClose, product = null }) {
+  const profile = useSiteContent('profile')
   const [form, setForm] = useState({
     name: '',
     email: '',
@@ -79,7 +80,7 @@ function WhatsAppModal({ isOpen, onClose, product = null }) {
 
     lines.push(`Message: ${finalMsg}`)
 
-    const waUrl = `https://wa.me/${BRAND_INFO.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`
+    const waUrl = `https://wa.me/${profile.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`
     window.open(waUrl, '_blank', 'noopener,noreferrer')
     setForm({ name: '', email: '', phone: '', message: '' })
     setErrors({})

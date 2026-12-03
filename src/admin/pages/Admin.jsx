@@ -1,5 +1,15 @@
-import { useState, useRef } from 'react'
+import { useCallback, useEffect, useState, useRef } from 'react'
 import { Link } from 'react-router-dom'
+import {
+  EmailAuthProvider,
+  onAuthStateChanged,
+  reauthenticateWithCredential,
+  sendEmailVerification,
+  signInWithEmailAndPassword,
+  signOut,
+  updateEmail,
+  updatePassword,
+} from 'firebase/auth'
 import {
   LayoutDashboard,
   User,
@@ -18,37 +28,26 @@ import {
   CheckCircle2,
   Lock,
   ExternalLink,
+  ArrowLeft,
   Pencil,
   Sun,
   Moon,
-  RotateCcw,
-  X,
 } from 'lucide-react'
 import {
-  getStoreItems,
-  saveStoreItems,
-  getStoreReviews,
-  saveStoreReviews,
-  getStoreOffers,
-  saveStoreOffers,
-  getStoreProfile,
-  saveStoreProfile,
-  getStoreLegal,
-  saveStoreLegal,
-  isAdminAuthenticated,
-  setAdminAuthenticated,
-  getAdminPasscode,
-  saveAdminPasscode,
-  resetAdminPasscode,
-  getAdminSettings,
-  saveAdminSettings,
-  getStoreCategories,
-  saveStoreCategories,
-  getAdminUsers,
-  saveAdminUsers,
-  DEFAULT_PASSCODE,
+  DEFAULT_USERS,
 } from '../../shared/utils/adminStore'
-import { COLLECTION_CATEGORIES } from '../../shared/constants/collections'
+import { auth } from '../../../firebase'
+import {
+  getAdminAccess,
+  completeAdminCredentialSetup,
+  loadAdminContent,
+  saveSiteContent,
+  SITE_CONTENT_DEFAULTS,
+  subscribeToPendingReviews,
+  publishCustomerReview,
+  deleteCustomerReviewSubmission,
+  uploadContentImage,
+} from '../../shared/services/siteContent'
 import '../styles/Admin.css'
 
 let uidSeq = 200
@@ -68,21 +67,33 @@ const TABS = [
 ]
 
 function Admin() {
-  const [authed, setAuthed] = useState(() => isAdminAuthenticated())
-  const [passcodeInput, setPasscodeInput] = useState('')
+  const [authed, setAuthed] = useState(false)
+  const [authChecking, setAuthChecking] = useState(true)
+  const [loginEmail, setLoginEmail] = useState('')
+  const [loginPassword, setLoginPassword] = useState('')
   const [loginError, setLoginError] = useState('')
+  const [credentialChangeRequired, setCredentialChangeRequired] = useState(false)
+  const [credentialForm, setCredentialForm] = useState({
+    currentPassword: '',
+    email: '',
+    newPassword: '',
+    confirmPassword: '',
+  })
+  const [credentialError, setCredentialError] = useState('')
+  const [credentialSaving, setCredentialSaving] = useState(false)
 
   const [activeTab, setActiveTab] = useState('dashboard')
   const [toast, setToast] = useState('')
 
-  const [items, setItems] = useState(() => getStoreItems())
-  const [reviews, setReviews] = useState(() => getStoreReviews())
-  const [offers, setOffers] = useState(() => getStoreOffers())
-  const [profile, setProfile] = useState(() => getStoreProfile())
-  const [legal, setLegal] = useState(() => getStoreLegal())
-  const [categories, setCategories] = useState(() => getStoreCategories())
-  const [users, setUsers] = useState(() => getAdminUsers())
-  const [settings, setSettings] = useState(() => getAdminSettings())
+  const [items, setItems] = useState(SITE_CONTENT_DEFAULTS.items)
+  const [reviews, setReviews] = useState(SITE_CONTENT_DEFAULTS.reviews)
+  const [offers, setOffers] = useState(SITE_CONTENT_DEFAULTS.offers)
+  const [profile, setProfile] = useState(SITE_CONTENT_DEFAULTS.profile)
+  const [legal, setLegal] = useState(SITE_CONTENT_DEFAULTS.legal)
+  const [categories, setCategories] = useState(SITE_CONTENT_DEFAULTS.categories)
+  const [users, setUsers] = useState(DEFAULT_USERS)
+  const [settings, setSettings] = useState(SITE_CONTENT_DEFAULTS.settings)
+  const [pendingReviews, setPendingReviews] = useState([])
 
   // Passcode Change State
   const [passForm, setPassForm] = useState({
@@ -156,84 +167,265 @@ function Admin() {
     '/images/bangles-gold.jpg',
   ]
 
-  const showToast = (msg) => {
+  const showToast = useCallback((msg) => {
     setToast(msg)
     setTimeout(() => setToast(''), 3000)
-  }
+  }, [])
 
-  const handleLogin = (e) => {
-    e.preventDefault()
-    const currentStored = getAdminPasscode()
-    if (passcodeInput.trim() === currentStored) {
-      setAdminAuthenticated(true)
-      setAuthed(true)
-      setLoginError('')
-    } else {
-      setLoginError(`Invalid passcode. (Default passcode: ${DEFAULT_PASSCODE})`)
+  useEffect(() => {
+    return onAuthStateChanged(auth, async (currentUser) => {
+      if (!currentUser) {
+        setAuthed(false)
+        setPendingReviews([])
+        setCredentialChangeRequired(false)
+        setAuthChecking(false)
+        return
+      }
+
+      try {
+        const access = await getAdminAccess(currentUser.uid)
+        if (!access.enabled) {
+          setLoginError('This Firebase account has not been granted admin access.')
+          setAuthed(false)
+          await signOut(auth)
+          setAuthChecking(false)
+          return
+        }
+
+        const content = await loadAdminContent()
+        setItems(content.items)
+        setReviews(content.reviews)
+        setOffers(content.offers)
+        setProfile(content.profile)
+        setLegal(content.legal)
+        setCategories(content.categories)
+        setUsers(content.users)
+        setSettings(content.settings)
+        setCredentialForm((form) => ({
+          ...form,
+          email: currentUser.email || '',
+        }))
+        setCredentialChangeRequired(access.mustChangeCredentials)
+        setLoginError('')
+        setAuthed(true)
+      } catch (error) {
+        console.error('Unable to load admin content from Firebase:', error)
+        setLoginError(`Could not connect to Firebase: ${error.message}`)
+        setAuthed(false)
+        setCredentialChangeRequired(false)
+        await signOut(auth)
+      } finally {
+        setAuthChecking(false)
+      }
+    })
+  }, [])
+
+  useEffect(() => {
+    if (!authed) return undefined
+
+    return subscribeToPendingReviews(
+      setPendingReviews,
+      (error) => {
+        console.error('Unable to load pending customer reviews:', error)
+        showToast(`Could not load customer submissions: ${error.message}`)
+      }
+    )
+  }, [authed, showToast])
+
+  const persistContent = async (key, value, setValue, successMessage) => {
+    try {
+      await saveSiteContent(key, value)
+      setValue(value)
+      showToast(successMessage)
+      return true
+    } catch (error) {
+      console.error(`Unable to save ${key} to Firebase:`, error)
+      showToast(`Save failed: ${error.message}`)
+      return false
     }
   }
 
-  const handleLogout = () => {
-    setAdminAuthenticated(false)
-    setAuthed(false)
-    setPasscodeInput('')
+  const handleApproveReviewSubmission = async (submission) => {
+    try {
+      const updatedReviews = await publishCustomerReview(submission, reviews)
+      setReviews(updatedReviews)
+      setPendingReviews((current) => current.filter((entry) => entry.id !== submission.id))
+      showToast('Customer review approved and published.')
+    } catch (error) {
+      console.error('Unable to publish customer review:', error)
+      showToast(`Could not approve review: ${error.message}`)
+    }
   }
 
-  const toggleTheme = () => {
-    const nextTheme = settings.theme === 'dark' ? 'light' : 'dark'
-    const next = { ...settings, theme: nextTheme }
-    setSettings(next)
-    saveAdminSettings(next)
-    showToast(`Switched to ${nextTheme} theme.`)
+  const handleDeleteReviewSubmission = async (id) => {
+    try {
+      await deleteCustomerReviewSubmission(id)
+      setPendingReviews((current) => current.filter((entry) => entry.id !== id))
+      showToast('Customer submission removed.')
+    } catch (error) {
+      console.error('Unable to delete customer review submission:', error)
+      showToast(`Could not remove review: ${error.message}`)
+    }
   }
 
-  const handleToggleSetting = (key) => {
-    const next = { ...settings, [key]: !settings[key] }
-    setSettings(next)
-    saveAdminSettings(next)
-    showToast('Settings updated.')
-  }
-
-  const handleChangePasscode = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault()
-    const currentStored = getAdminPasscode()
-    if (passForm.current.trim() !== currentStored) {
-      setPassError('Current passcode is incorrect.')
+    setLoginError('')
+    try {
+      await signInWithEmailAndPassword(auth, loginEmail.trim(), loginPassword)
+    } catch (error) {
+      console.error('Firebase admin sign-in failed:', error)
+      setLoginError(error.message)
+    }
+  }
+
+  const handleFirstLoginCredentialChange = async (e) => {
+    e.preventDefault()
+    setCredentialError('')
+
+    const user = auth.currentUser
+    const email = credentialForm.email.trim()
+    const password = credentialForm.newPassword
+    if (!user?.email) {
+      setCredentialError('Your Firebase session expired. Sign in again.')
       return
     }
+    if (password.length < 6) {
+      setCredentialError('New password must be at least 6 characters.')
+      return
+    }
+    if (password !== credentialForm.confirmPassword) {
+      setCredentialError('New password and confirmation do not match.')
+      return
+    }
+
+    setCredentialSaving(true)
+    let finalEmail = user.email
+    let authCredentialsUpdated = false
+    try {
+      await reauthenticateWithCredential(
+        user,
+        EmailAuthProvider.credential(user.email, credentialForm.currentPassword)
+      )
+
+      const emailChanged = email.toLowerCase() !== user.email.toLowerCase()
+      if (emailChanged) {
+        await updateEmail(user, email)
+        finalEmail = email
+      }
+      await updatePassword(user, password)
+      authCredentialsUpdated = true
+      await completeAdminCredentialSetup(user.uid, finalEmail)
+
+      let successMessage = 'Your admin login details were updated.'
+      if (emailChanged) {
+        try {
+          await sendEmailVerification(user)
+          successMessage += ' Check your new email inbox to verify the address.'
+        } catch (verificationError) {
+          console.error('Unable to send admin email verification:', verificationError)
+          successMessage += ` Email verification could not be sent: ${verificationError.message}`
+        }
+      }
+
+      setCredentialChangeRequired(false)
+      setLoginEmail(finalEmail)
+      setLoginPassword('')
+      setCredentialForm({
+        currentPassword: '',
+        email: finalEmail,
+        newPassword: '',
+        confirmPassword: '',
+      })
+      showToast(successMessage)
+    } catch (error) {
+      console.error('Unable to update first-login admin credentials:', error)
+      if (authCredentialsUpdated) {
+        setCredentialForm((form) => ({
+          ...form,
+          currentPassword: password,
+          email: finalEmail,
+        }))
+        setCredentialError(
+          `Firebase updated your login, but Firestore could not finish setup: ${error.message} ` +
+            'Your new credentials are active. Deploy the latest Firestore rules, then submit ' +
+            'again using your new password as the current password.'
+        )
+      } else {
+        setCredentialError(error.message)
+      }
+    } finally {
+      setCredentialSaving(false)
+    }
+  }
+
+  const handleLogout = async () => {
+    try {
+      await signOut(auth)
+      setLoginPassword('')
+      setLoginError('')
+    } catch (error) {
+      console.error('Firebase admin sign-out failed:', error)
+      showToast(`Could not sign out: ${error.message}`)
+    }
+  }
+
+  const toggleTheme = async () => {
+    const nextTheme = settings.theme === 'dark' ? 'light' : 'dark'
+    const next = { ...settings, theme: nextTheme }
+    await persistContent('settings', next, setSettings, `Switched to ${nextTheme} theme.`)
+  }
+
+  const handleSetTheme = async (theme) => {
+    const next = { ...settings, theme }
+    await persistContent('settings', next, setSettings, `${theme} theme activated.`)
+  }
+
+  const handleToggleSetting = async (key) => {
+    const next = { ...settings, [key]: !settings[key] }
+    await persistContent('settings', next, setSettings, 'Settings updated.')
+  }
+
+  const handleChangePasscode = async (e) => {
+    e.preventDefault()
     if (passForm.next.trim().length < 6) {
-      setPassError('New passcode must be at least 6 characters.')
+      setPassError('New password must be at least 6 characters.')
       return
     }
     if (passForm.next.trim() !== passForm.confirm.trim()) {
-      setPassError('New passcode and confirmation do not match.')
+      setPassError('New password and confirmation do not match.')
       return
     }
-    saveAdminPasscode(passForm.next.trim())
-    setPassForm({ current: '', next: '', confirm: '' })
-    setPassError('')
-    showToast('Admin passcode updated successfully.')
-  }
-
-  const handleResetPasscode = () => {
-    const def = resetAdminPasscode()
-    setPassForm({ current: '', next: '', confirm: '' })
-    setPassError('')
-    showToast(`Passcode reset to default (${def}).`)
-  }
-
-  const handleImageUpload = (file, callback) => {
-    if (!file) return
-    const reader = new FileReader()
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        callback(reader.result)
-      }
+    const user = auth.currentUser
+    if (!user?.email) {
+      setPassError('Sign in again before changing your password.')
+      return
     }
-    reader.readAsDataURL(file)
+
+    try {
+      const credential = EmailAuthProvider.credential(user.email, passForm.current)
+      await reauthenticateWithCredential(user, credential)
+      await updatePassword(user, passForm.next.trim())
+      setPassForm({ current: '', next: '', confirm: '' })
+      setPassError('')
+      showToast('Firebase account password updated.')
+    } catch (error) {
+      console.error('Unable to update Firebase admin password:', error)
+      setPassError(error.message)
+    }
   }
 
-  const handleSaveItem = (e) => {
+  const handleImageUpload = async (file, callback) => {
+    if (!file) return
+    try {
+      callback(await uploadContentImage(file))
+    } catch (error) {
+      console.error('Unable to upload admin image:', error)
+      showToast(`Image upload failed: ${error.message}`)
+    }
+  }
+
+  const handleSaveItem = async (e) => {
     e.preventDefault()
     if (!newItem.title.trim() || !newItem.image.trim()) {
       showToast('Please enter a title and upload or provide a photo.')
@@ -262,10 +454,8 @@ function Admin() {
             }
           : item
       )
-      setItems(next)
-      saveStoreItems(next)
+      if (!(await persistContent('items', next, setItems, 'Product updated and synced to website.'))) return
       setEditingItemId(null)
-      showToast('Product updated and synced to website.')
     } else {
       const seq = nextUid()
       const idSlug = `${newItem.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${seq}`
@@ -287,9 +477,7 @@ function Admin() {
         images: [newItem.image],
       }
       const next = [created, ...items]
-      setItems(next)
-      saveStoreItems(next)
-      showToast('Item added and published to website.')
+      if (!(await persistContent('items', next, setItems, 'Item added and published to website.'))) return
     }
 
     setNewItem({
@@ -325,14 +513,12 @@ function Admin() {
     })
   }
 
-  const handleDeleteItem = (id) => {
+  const handleDeleteItem = async (id) => {
     const next = items.filter((item) => item.id !== id)
-    setItems(next)
-    saveStoreItems(next)
-    showToast('Item removed.')
+    await persistContent('items', next, setItems, 'Item removed.')
   }
 
-  const handleAddCategory = (e) => {
+  const handleAddCategory = async (e) => {
     e.preventDefault()
     if (!newCat.label.trim()) return
     const idSlug = `${newCat.label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${nextUid()}`
@@ -343,27 +529,21 @@ function Admin() {
       active: true,
     }
     const next = [...categories, created]
-    setCategories(next)
-    saveStoreCategories(next)
+    if (!(await persistContent('categories', next, setCategories, 'Category added.'))) return
     setNewCat({ label: '', metalType: 'Gold' })
-    showToast('Category added.')
   }
 
-  const handleToggleCategory = (id) => {
+  const handleToggleCategory = async (id) => {
     const next = categories.map((c) => (c.id === id ? { ...c, active: !c.active } : c))
-    setCategories(next)
-    saveStoreCategories(next)
-    showToast('Category status updated.')
+    await persistContent('categories', next, setCategories, 'Category status updated.')
   }
 
-  const handleDeleteCategory = (id) => {
+  const handleDeleteCategory = async (id) => {
     const next = categories.filter((c) => c.id !== id)
-    setCategories(next)
-    saveStoreCategories(next)
-    showToast('Category deleted.')
+    await persistContent('categories', next, setCategories, 'Category deleted.')
   }
 
-  const handleAddUser = (e) => {
+  const handleAddUser = async (e) => {
     e.preventDefault()
     if (!newUser.name.trim() || !newUser.email.trim()) return
     const created = {
@@ -375,29 +555,23 @@ function Admin() {
       status: 'Active',
     }
     const next = [created, ...users]
-    setUsers(next)
-    saveAdminUsers(next)
+    if (!(await persistContent('users', next, setUsers, 'User added.'))) return
     setNewUser({ name: '', email: '', phone: '', role: 'Editor' })
-    showToast('User added.')
   }
 
-  const handleToggleUserStatus = (id) => {
+  const handleToggleUserStatus = async (id) => {
     const next = users.map((u) =>
       u.id === id ? { ...u, status: u.status === 'Active' ? 'Inactive' : 'Active' } : u
     )
-    setUsers(next)
-    saveAdminUsers(next)
-    showToast('User status updated.')
+    await persistContent('users', next, setUsers, 'User status updated.')
   }
 
-  const handleDeleteUser = (id) => {
+  const handleDeleteUser = async (id) => {
     const next = users.filter((u) => u.id !== id)
-    setUsers(next)
-    saveAdminUsers(next)
-    showToast('User removed.')
+    await persistContent('users', next, setUsers, 'User removed.')
   }
 
-  const handleAddOffer = (e) => {
+  const handleAddOffer = async (e) => {
     e.preventDefault()
     if (!newOffer.title.trim()) return
     const created = {
@@ -406,20 +580,16 @@ function Admin() {
       active: true,
     }
     const next = [created, ...offers]
-    setOffers(next)
-    saveStoreOffers(next)
+    if (!(await persistContent('offers', next, setOffers, 'Offer added.'))) return
     setNewOffer({ title: '', badge: 'Showroom Offer', description: '', validUntil: '', image: '' })
-    showToast('Offer added.')
   }
 
-  const handleDeleteOffer = (id) => {
+  const handleDeleteOffer = async (id) => {
     const next = offers.filter((o) => o.id !== id)
-    setOffers(next)
-    saveStoreOffers(next)
-    showToast('Offer deleted.')
+    await persistContent('offers', next, setOffers, 'Offer deleted.')
   }
 
-  const handleSaveReview = (e) => {
+  const handleSaveReview = async (e) => {
     e.preventDefault()
     if (!newReview.name.trim() || !newReview.comment.trim()) return
 
@@ -438,10 +608,8 @@ function Admin() {
             }
           : r
       )
-      setReviews(next)
-      saveStoreReviews(next)
+      if (!(await persistContent('reviews', next, setReviews, 'Review updated.'))) return
       setEditingReviewId(null)
-      showToast('Review updated.')
     } else {
       const created = {
         id: `rev-${nextUid()}`,
@@ -455,9 +623,7 @@ function Admin() {
         photo: newReview.photo || '/images/real/customer-counter-1.jpg',
       }
       const next = [created, ...reviews]
-      setReviews(next)
-      saveStoreReviews(next)
-      showToast('Review published.')
+      if (!(await persistContent('reviews', next, setReviews, 'Review published.'))) return
     }
 
     setNewReview({
@@ -527,7 +693,7 @@ function Admin() {
     })
   }
 
-  const handleSaveEditModal = (e) => {
+  const handleSaveEditModal = async (e) => {
     e.preventDefault()
     if (!editModal) return
     const { type, data } = editModal
@@ -551,9 +717,7 @@ function Admin() {
             }
           : item
       )
-      setItems(next)
-      saveStoreItems(next)
-      showToast('Product updated.')
+      if (!(await persistContent('items', next, setItems, 'Product updated.'))) return
     } else if (type === 'review') {
       if (!data.name.trim() || !data.comment.trim()) return
       const next = reviews.map((r) =>
@@ -570,9 +734,7 @@ function Admin() {
             }
           : r
       )
-      setReviews(next)
-      saveStoreReviews(next)
-      showToast('Review updated.')
+      if (!(await persistContent('reviews', next, setReviews, 'Review updated.'))) return
     } else if (type === 'category') {
       if (!data.label.trim()) return
       const next = categories.map((c) =>
@@ -585,9 +747,7 @@ function Admin() {
             }
           : c
       )
-      setCategories(next)
-      saveStoreCategories(next)
-      showToast('Category updated.')
+      if (!(await persistContent('categories', next, setCategories, 'Category updated.'))) return
     } else if (type === 'offer') {
       if (!data.title.trim()) return
       const next = offers.map((o) =>
@@ -602,9 +762,7 @@ function Admin() {
             }
           : o
       )
-      setOffers(next)
-      saveStoreOffers(next)
-      showToast('Offer updated.')
+      if (!(await persistContent('offers', next, setOffers, 'Offer updated.'))) return
     } else if (type === 'user') {
       if (!data.name.trim() || !data.email.trim()) return
       const next = users.map((u) =>
@@ -619,31 +777,119 @@ function Admin() {
             }
           : u
       )
-      setUsers(next)
-      saveAdminUsers(next)
-      showToast('User updated.')
+      if (!(await persistContent('users', next, setUsers, 'User updated.'))) return
     }
 
     setEditModal(null)
   }
 
-  const handleDeleteReview = (id) => {
+  const handleDeleteReview = async (id) => {
     const next = reviews.filter((r) => r.id !== id)
-    setReviews(next)
-    saveStoreReviews(next)
-    showToast('Review deleted.')
+    await persistContent('reviews', next, setReviews, 'Review deleted.')
   }
 
-  const handleSaveProfile = (e) => {
+  const handleSaveProfile = async (e) => {
     e.preventDefault()
-    saveStoreProfile(profile)
-    showToast('Showroom profile saved.')
+    await persistContent('profile', profile, setProfile, 'Showroom profile saved.')
   }
 
-  const handleSaveLegal = (e) => {
+  const handleSaveLegal = async (e) => {
     e.preventDefault()
-    saveStoreLegal(legal)
-    showToast('Legal pages updated.')
+    await persistContent('legal', legal, setLegal, 'Legal pages updated.')
+  }
+
+  if (authChecking) {
+    return <div className="admin-login-page"><p>Connecting to Firebase…</p></div>
+  }
+
+  if (authed && credentialChangeRequired) {
+    return (
+      <div className={`admin-login-page ${settings.theme === 'dark' ? 'admin-shell--dark' : ''}`}>
+        <div className="admin-login-card">
+          <div className="admin-login-card__brand">
+            <img src="/logo.png" alt="Maruti Jewellers" />
+            <h1>Set Your Admin Login</h1>
+            <p>
+              Replace the temporary login before opening the admin portal. Your password is
+              managed securely by Firebase Authentication, not stored in Firestore.
+            </p>
+          </div>
+
+          <form onSubmit={handleFirstLoginCredentialChange} className="admin-login-form">
+            <label htmlFor="temporary-admin-password">
+              <Lock size={14} aria-hidden="true" />
+              <span>Temporary Password</span>
+            </label>
+            <input
+              id="temporary-admin-password"
+              type="password"
+              autoComplete="current-password"
+              required
+              value={credentialForm.currentPassword}
+              onChange={(e) =>
+                setCredentialForm({ ...credentialForm, currentPassword: e.target.value })
+              }
+            />
+
+            <label htmlFor="new-admin-email">
+              <User size={14} aria-hidden="true" />
+              <span>New Admin Email (Login Username)</span>
+            </label>
+            <input
+              id="new-admin-email"
+              type="email"
+              autoComplete="username"
+              required
+              value={credentialForm.email}
+              onChange={(e) =>
+                setCredentialForm({ ...credentialForm, email: e.target.value })
+              }
+            />
+
+            <label htmlFor="new-admin-password">
+              <Lock size={14} aria-hidden="true" />
+              <span>New Password</span>
+            </label>
+            <input
+              id="new-admin-password"
+              type="password"
+              autoComplete="new-password"
+              minLength={6}
+              required
+              value={credentialForm.newPassword}
+              onChange={(e) =>
+                setCredentialForm({ ...credentialForm, newPassword: e.target.value })
+              }
+            />
+
+            <label htmlFor="confirm-admin-password">
+              <Lock size={14} aria-hidden="true" />
+              <span>Confirm New Password</span>
+            </label>
+            <input
+              id="confirm-admin-password"
+              type="password"
+              autoComplete="new-password"
+              minLength={6}
+              required
+              value={credentialForm.confirmPassword}
+              onChange={(e) =>
+                setCredentialForm({ ...credentialForm, confirmPassword: e.target.value })
+              }
+            />
+
+            {credentialError && <span className="admin-error">{credentialError}</span>}
+            <button type="submit" className="admin-btn admin-btn--primary" disabled={credentialSaving}>
+              {credentialSaving ? 'Updating Login…' : 'Save New Login'}
+            </button>
+          </form>
+
+          <button type="button" className="admin-back-home" onClick={handleLogout}>
+            Sign out
+          </button>
+        </div>
+      </div>
+    )
   }
 
   if (!authed) {
@@ -657,20 +903,35 @@ function Admin() {
           </div>
 
           <form onSubmit={handleLogin} className="admin-login-form">
-            <label htmlFor="admin-passcode">
+            <label htmlFor="admin-email">
               <Lock size={14} aria-hidden="true" />
-              <span>Admin Passcode</span>
+              <span>Firebase Admin Email</span>
             </label>
             <input
-              id="admin-passcode"
+              id="admin-email"
+              type="email"
+              autoComplete="username"
+              required
+              value={loginEmail}
+              onChange={(e) => setLoginEmail(e.target.value)}
+              placeholder="admin@example.com"
+            />
+            <label htmlFor="admin-password">
+              <Lock size={14} aria-hidden="true" />
+              <span>Password</span>
+            </label>
+            <input
+              id="admin-password"
               type="password"
-              value={passcodeInput}
-              onChange={(e) => setPasscodeInput(e.target.value)}
-              placeholder="Enter passcode (maruti2025)"
+              autoComplete="current-password"
+              required
+              value={loginPassword}
+              onChange={(e) => setLoginPassword(e.target.value)}
+              placeholder="Firebase account password"
             />
             {loginError && <span className="admin-error">{loginError}</span>}
             <button type="submit" className="admin-btn admin-btn--primary">
-              Sign In to Admin Portal
+              Sign In with Firebase
             </button>
           </form>
 
@@ -732,7 +993,10 @@ function Admin() {
                 key={tab.id}
                 type="button"
                 className={`admin-nav-item ${activeTab === tab.id ? 'admin-nav-item--active' : ''}`}
-                onClick={() => setActiveTab(tab.id)}
+                onClick={() => {
+                  setActiveTab(tab.id)
+                  setEditModal(null)
+                }}
               >
                 <Icon size={18} aria-hidden="true" />
                 <span>{tab.label}</span>
@@ -743,8 +1007,10 @@ function Admin() {
 
         {/* Main Content */}
         <main className="admin-main">
-          {activeTab === 'dashboard' && (
-            <div className="admin-section">
+          {!editModal && (
+            <>
+              {activeTab === 'dashboard' && (
+                <div className="admin-section">
               <h1 className="admin-h1">Dashboard Overview</h1>
               <div className="admin-stats">
                 <div className="admin-stat-card">
@@ -872,7 +1138,7 @@ function Admin() {
                     <select
                       value={newItem.tag}
                       onChange={(e) => {
-                        const cat = COLLECTION_CATEGORIES.find((c) => c.id === e.target.value)
+                        const cat = categories.find((c) => c.id === e.target.value)
                         setNewItem({
                           ...newItem,
                           tag: e.target.value,
@@ -880,7 +1146,7 @@ function Admin() {
                         })
                       }}
                     >
-                      {COLLECTION_CATEGORIES.filter((c) => c.id !== 'all').map((c) => (
+                      {categories.filter((category) => category.active).map((c) => (
                         <option key={c.id} value={c.id}>
                           {c.label}
                         </option>
@@ -1171,6 +1437,39 @@ function Admin() {
           {activeTab === 'reviews' && (
             <div className="admin-section">
               <h1 className="admin-h1">Reviews Manager ({reviews.length})</h1>
+              {pendingReviews.length > 0 && (
+                <div className="admin-panel">
+                  <h2>Customer Reviews Awaiting Approval ({pendingReviews.length})</h2>
+                  <div className="admin-list">
+                    {pendingReviews.map((submission) => (
+                      <div key={submission.id} className="admin-list-row">
+                        <div>
+                          <span className="admin-pill">{submission.rating} stars</span>
+                          <h3>{submission.title}</h3>
+                          <p>{submission.name} · {submission.city} · {submission.collection}</p>
+                          <p>{submission.comment}</p>
+                        </div>
+                        <div className="admin-card-actions">
+                          <button
+                            type="button"
+                            className="admin-btn admin-btn--primary"
+                            onClick={() => handleApproveReviewSubmission(submission)}
+                          >
+                            <CheckCircle2 size={14} /> Approve
+                          </button>
+                          <button
+                            type="button"
+                            className="admin-btn admin-btn--danger"
+                            onClick={() => handleDeleteReviewSubmission(submission.id)}
+                          >
+                            <Trash2 size={14} /> Delete
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
               <form ref={reviewFormRef} onSubmit={handleSaveReview} className="admin-panel admin-form">
                 <h2>{editingReviewId ? 'Edit Customer Review' : 'Add Customer Review with Photo'}</h2>
                 <div className="admin-form-grid">
@@ -1446,7 +1745,7 @@ function Admin() {
             </div>
           )}
 
-          {/* Settings Section (Passcode, Reset Passcode, Dark/Light Theme & Related Options) */}
+          {/* Settings Section */}
           {activeTab === 'settings' && (
             <div className="admin-section">
               <h1 className="admin-h1">Admin Settings</h1>
@@ -1460,12 +1759,7 @@ function Admin() {
                     className={`admin-theme-card ${
                       settings.theme === 'light' ? 'admin-theme-card--active' : ''
                     }`}
-                    onClick={() => {
-                      const next = { ...settings, theme: 'light' }
-                      setSettings(next)
-                      saveAdminSettings(next)
-                      showToast('Light theme activated.')
-                    }}
+                    onClick={() => handleSetTheme('light')}
                   >
                     <Sun size={20} />
                     <div>
@@ -1479,12 +1773,7 @@ function Admin() {
                     className={`admin-theme-card ${
                       settings.theme === 'dark' ? 'admin-theme-card--active' : ''
                     }`}
-                    onClick={() => {
-                      const next = { ...settings, theme: 'dark' }
-                      setSettings(next)
-                      saveAdminSettings(next)
-                      showToast('Dark theme activated.')
-                    }}
+                    onClick={() => handleSetTheme('dark')}
                   >
                     <Moon size={20} />
                     <div>
@@ -1495,49 +1784,42 @@ function Admin() {
                 </div>
               </div>
 
-              {/* Change & Reset Passcode */}
+              {/* Firebase account password */}
               <form onSubmit={handleChangePasscode} className="admin-panel admin-form">
-                <h2>Security: Change or Reset Passcode</h2>
+                <h2>Security: Change Firebase Password</h2>
                 <div className="admin-form-grid">
                   <div className="admin-field">
-                    <label>Current Passcode</label>
+                    <label>Current Password</label>
                     <input
                       type="password"
                       value={passForm.current}
                       onChange={(e) => setPassForm({ ...passForm, current: e.target.value })}
-                      placeholder="Current passcode"
+                      placeholder="Current Firebase password"
                     />
                   </div>
                   <div className="admin-field">
-                    <label>New Passcode</label>
+                    <label>New Password</label>
                     <input
                       type="password"
                       value={passForm.next}
                       onChange={(e) => setPassForm({ ...passForm, next: e.target.value })}
-                      placeholder="Min 6 characters"
+                      placeholder="At least 6 characters"
                     />
                   </div>
                   <div className="admin-field">
-                    <label>Confirm New Passcode</label>
+                    <label>Confirm New Password</label>
                     <input
                       type="password"
                       value={passForm.confirm}
                       onChange={(e) => setPassForm({ ...passForm, confirm: e.target.value })}
-                      placeholder="Repeat new passcode"
+                      placeholder="Repeat new password"
                     />
                   </div>
                 </div>
                 {passError && <span className="admin-error">{passError}</span>}
                 <div className="admin-quick-actions">
                   <button type="submit" className="admin-btn admin-btn--primary">
-                    <Lock size={15} /> Update Passcode
-                  </button>
-                  <button
-                    type="button"
-                    className="admin-btn admin-btn--secondary"
-                    onClick={handleResetPasscode}
-                  >
-                    <RotateCcw size={15} /> Reset to Default ({DEFAULT_PASSCODE})
+                    <Lock size={15} /> Update Password
                   </button>
                 </div>
               </form>
@@ -1585,25 +1867,28 @@ function Admin() {
               </div>
             </div>
           )}
+            </>
+          )}
           {editModal && (
-            <div className="admin-modal-overlay" role="dialog" aria-modal="true">
-              <div className="admin-modal">
-                <div className="admin-modal__header">
-                  <h2>
-                    {editModal.type === 'item' && 'Edit Product / Jewellery'}
-                    {editModal.type === 'review' && 'Edit Customer Review'}
-                    {editModal.type === 'category' && 'Edit Category'}
-                    {editModal.type === 'offer' && 'Edit Offer'}
-                    {editModal.type === 'user' && 'Edit User'}
-                  </h2>
-                  <button
-                    type="button"
-                    className="admin-btn admin-btn--secondary"
-                    onClick={() => setEditModal(null)}
-                  >
-                    <X size={16} /> Close
-                  </button>
-                </div>
+            <div className="admin-section">
+              <div className="admin-edit-page-header">
+                <button
+                  type="button"
+                  className="admin-btn admin-btn--secondary"
+                  onClick={() => setEditModal(null)}
+                >
+                  <ArrowLeft size={16} /> Back
+                </button>
+                <h1 className="admin-h1" style={{ margin: 0 }}>
+                  {editModal.type === 'item' && 'Edit Product / Jewellery'}
+                  {editModal.type === 'review' && 'Edit Customer Review'}
+                  {editModal.type === 'category' && 'Edit Category'}
+                  {editModal.type === 'offer' && 'Edit Offer'}
+                  {editModal.type === 'user' && 'Edit User'}
+                </h1>
+              </div>
+
+              <div className="admin-panel" style={{ marginTop: '1rem' }}>
 
                 <form onSubmit={handleSaveEditModal} className="admin-form">
                   {editModal.type === 'item' && (

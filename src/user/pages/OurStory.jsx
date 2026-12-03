@@ -6,7 +6,8 @@ import SectionHeading from '../components/common/SectionHeading'
 import { SplitFlapText } from '../components/animations/ReactBitsText'
 import Reveal from '../components/animations/Reveal'
 import Button from '../../shared/components/Button'
-import { STORY_CONTENT, BRAND_VALUES, BRAND_INFO } from '../../shared/constants/story'
+import { STORY_CONTENT, BRAND_VALUES } from '../../shared/constants/story'
+import { useSiteContent } from '../../shared/services/useSiteContent'
 import { craftsmanshipAtelierImg } from '../assets/images'
 import './OurStory.css'
 
@@ -18,6 +19,7 @@ const VALUE_ICONS = {
 }
 
 function OurStory() {
+  const profile = useSiteContent('profile')
   return (
     <PageTransition>
       {/* 1. Hero Section */}
@@ -50,15 +52,15 @@ function OurStory() {
           <div className="story-facts-bar">
             <div className="story-fact">
               <span>Established</span>
-              <strong>{BRAND_INFO.established}</strong>
+              <strong>{profile.established}</strong>
             </div>
             <div className="story-fact">
               <span>Founder&apos;s Experience</span>
-              <strong>{BRAND_INFO.experience}</strong>
+              <strong>{profile.experience}</strong>
             </div>
             <div className="story-fact">
               <span>Location</span>
-              <strong>{BRAND_INFO.shortAddress}</strong>
+              <strong>{profile.shortAddress}</strong>
             </div>
           </div>
 

@@ -2,10 +2,11 @@ import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, Sparkles, ShieldCheck, Tag, Scale, CheckCircle2, MessageCircle } from 'lucide-react'
 import Button from '../../../shared/components/Button'
-import { BRAND_INFO } from '../../../shared/constants/story'
+import { useSiteContent } from '../../../shared/services/useSiteContent'
 import './JewelleryModal.css'
 
 function JewelleryModal({ item, onClose }) {
+  const profile = useSiteContent('profile')
   const gallery = item?.images && item.images.length > 0 ? item.images : item ? [item.image] : []
   const [selectedIdx, setSelectedIdx] = useState(0)
 
@@ -27,7 +28,7 @@ function JewelleryModal({ item, onClose }) {
   const whatsappText = item
     ? `Hello Maruti Jewellery, I would like to enquire about:\n• Product: ${item.title}\n• Product ID: ${item.productId}\n• Indicative Price: ${item.price}\n• Metal: ${item.metal}`
     : ''
-  const whatsappUrl = `https://wa.me/${BRAND_INFO.whatsapp}?text=${encodeURIComponent(whatsappText)}`
+  const whatsappUrl = `https://wa.me/${profile.whatsapp}?text=${encodeURIComponent(whatsappText)}`
 
   return (
     <AnimatePresence>

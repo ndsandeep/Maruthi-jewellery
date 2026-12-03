@@ -1,10 +1,14 @@
 import { useState } from 'react'
 import { MessageCircle } from 'lucide-react'
 import WhatsAppModal from '../../../shared/components/WhatsAppModal'
+import { useSiteContent } from '../../../shared/services/useSiteContent'
 import './WhatsAppFloat.css'
 
 function WhatsAppFloat() {
   const [open, setOpen] = useState(false)
+  const settings = useSiteContent('settings')
+
+  if (!settings.enableWhatsappFloat) return null
 
   return (
     <>

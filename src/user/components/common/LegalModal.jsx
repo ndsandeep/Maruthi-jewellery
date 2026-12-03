@@ -1,10 +1,10 @@
 import { useEffect } from 'react'
 import { X } from 'lucide-react'
-import { getStoreLegal } from '../../../shared/utils/adminStore'
+import { useSiteContent } from '../../../shared/services/useSiteContent'
 import './CookieConsent.css'
 
 function LegalModal({ activeDoc, onClose }) {
-  const legal = getStoreLegal()
+  const legal = useSiteContent('legal')
 
   useEffect(() => {
     if (!activeDoc) return undefined

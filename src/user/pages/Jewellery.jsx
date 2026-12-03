@@ -10,10 +10,9 @@ import Carousel from '../components/common/Carousel'
 import Reveal from '../components/animations/Reveal'
 import Button from '../../shared/components/Button'
 import {
-  COLLECTION_CATEGORIES,
   JEWELLERY_WORLD_CARDS,
 } from '../../shared/constants/collections'
-import { getStoreItems } from '../../shared/utils/adminStore'
+import { useSiteContent } from '../../shared/services/useSiteContent'
 import {
   necklaceRoyalImg,
   ringDiamondImg,
@@ -42,7 +41,8 @@ function Jewellery() {
   const urlQuery = searchParams.get('q') || ''
   const [searchQuery, setSearchQuery] = useState(urlQuery)
   const catalogueRef = useRef(null)
-  const storeItems = getStoreItems()
+  const storeItems = useSiteContent('items')
+  const categories = useSiteContent('categories').filter((category) => category.active)
 
   const handleCategoryChange = (catId) => {
     if (catId === 'all') {
@@ -89,7 +89,7 @@ function Jewellery() {
   ]
 
   const activeLabel =
-    COLLECTION_CATEGORIES.find((c) => c.id === activeCategory)?.label || 'All Jewellery'
+    categories.find((category) => category.id === activeCategory)?.label || 'All Jewellery'
 
   return (
     <PageTransition>
@@ -129,7 +129,7 @@ function Jewellery() {
           </div>
 
           <div className="category-filter-bar" role="tablist" aria-label="Jewellery categories">
-            {COLLECTION_CATEGORIES.map((cat) => (
+            {[{ id: 'all', label: 'All Jewellery' }, ...categories].map((cat) => (
               <button
                 key={cat.id}
                 type="button"

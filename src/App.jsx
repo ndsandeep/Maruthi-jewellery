@@ -8,6 +8,7 @@ import ProductDetail from './user/pages/ProductDetail'
 import Reviews from './user/pages/Reviews'
 import Contact from './user/pages/Contact'
 import AdminApp from './admin/AdminApp'
+import SiteContentProvider from './shared/services/SiteContentProvider'
 
 function AppRoutes() {
   const location = useLocation()
@@ -43,9 +44,11 @@ function AppRoutes() {
 
 function App() {
   return (
-    <BrowserRouter>
-      <AppRoutes />
-    </BrowserRouter>
+    <SiteContentProvider>
+      <BrowserRouter>
+        <AppRoutes />
+      </BrowserRouter>
+    </SiteContentProvider>
   )
 }
 

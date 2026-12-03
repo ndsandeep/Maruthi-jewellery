@@ -1,4 +1,4 @@
-import { BRAND_INFO } from '../constants/story'
+import { useSiteContent } from '../services/useSiteContent'
 
 export function InstagramIcon({ size = 16 }) {
   return (
@@ -28,15 +28,17 @@ export function YoutubeIcon({ size = 16 }) {
 }
 
 function SocialLinks({ className = '', size = 16 }) {
+  const profile = useSiteContent('profile')
+
   return (
     <div className={className} aria-label="Social Media">
-      <a href={BRAND_INFO.socials.instagram} target="_blank" rel="noreferrer" aria-label="Instagram">
+      <a href={profile.socials.instagram} target="_blank" rel="noreferrer" aria-label="Instagram">
         <InstagramIcon size={size} />
       </a>
-      <a href={BRAND_INFO.socials.facebook} target="_blank" rel="noreferrer" aria-label="Facebook">
+      <a href={profile.socials.facebook} target="_blank" rel="noreferrer" aria-label="Facebook">
         <FacebookIcon size={size} />
       </a>
-      <a href={BRAND_INFO.socials.youtube} target="_blank" rel="noreferrer" aria-label="YouTube">
+      <a href={profile.socials.youtube} target="_blank" rel="noreferrer" aria-label="YouTube">
         <YoutubeIcon size={size} />
       </a>
     </div>

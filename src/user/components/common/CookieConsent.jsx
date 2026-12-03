@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ShieldCheck } from 'lucide-react'
-import { getStoreLegal } from '../../../shared/utils/adminStore'
+import { useSiteContent } from '../../../shared/services/useSiteContent'
 import LegalModal from './LegalModal'
 import './CookieConsent.css'
 
@@ -15,7 +15,7 @@ function CookieConsent() {
     }
   })
   const [legalDoc, setLegalDoc] = useState(null)
-  const legal = getStoreLegal()
+  const legal = useSiteContent('legal')
 
   const handleChoice = (choice) => {
     try {
